@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "test": "node --env-file=.env.local src/scripts/full-site-audit.mjs",
+    "test:concurrent": "node --env-file=.env.local src/scripts/test-concurrent-booking.mjs",
     "audit": "node --env-file=.env.local src/scripts/full-site-audit.mjs"
   },
   "keywords": [],

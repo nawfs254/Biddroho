@@ -489,7 +489,7 @@ export default function BookingForm() {
       >
         <ShieldCheck size={28} color="var(--crimson-base)" style={{ flexShrink: 0 }} />
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', lineHeight: 1.6, margin: 0 }}>
-          BIDDROHO operates with professional technical requirements (standard PA, in-ear monitors, front-of-house sound engineers). Our booking manager will supply our official Technical Rider & Hospitality specs upon inquiry verification.
+          BIDDROHO does not provide sound equipment (PA system, in-ear monitors, front-of-house sound engineers) directly. If required, our team can arrange and manage the technical setup on your behalf, but all sound production costs are billed entirely separately and excluded from the band&apos;s performance fee and conveyance.
         </p>
       </div>
 

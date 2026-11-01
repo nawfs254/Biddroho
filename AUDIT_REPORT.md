@@ -1,8 +1,8 @@
 # BIDDROHO Digital Home - Full System Audit Report
 
-**Timestamp**: 10/22/2026, 12:05:45 PM  
+**Timestamp**: 11/2/2026, 12:18:49 AM  
 **Target Host**: `http://localhost:3000`  
-**Execution Time**: 4.00s  
+**Execution Time**: 8.38s  
 **Overall Status**: **100% PASSED** (23/23 checks)
 
 ---
@@ -20,7 +20,7 @@
   - `members`: **7 documents**
   - `news`: **1 documents**
   - `media`: **0 documents**
-  - `bookings`: **0 documents**
+  - `bookings`: **5 documents**
   - `contacts`: **0 documents**
   - `users`: **2 documents**
 
@@ -29,14 +29,14 @@
 ## 3. HTTP Routes & Response Times
 | Page / Route | HTTP Status | Response Time | Status |
 | :--- | :---: | :---: | :---: |
-| **Homepage (Apple Scroller Hero & Lineup)** (`/`) | `200` | `196ms` | ✅ OK |
-| **Band Roster & 3D Interactive Cards** (`/band`) | `200` | `132ms` | ✅ OK |
-| **Discography, Tracklists & Audio Player** (`/music`) | `200` | `110ms` | ✅ OK |
-| **Tour Dates & Stage Performances** (`/events`) | `200` | `115ms` | ✅ OK |
-| **News Archive & Press Releases** (`/news`) | `200` | `110ms` | ✅ OK |
-| **Official Concert Booking Form** (`/book`) | `200` | `101ms` | ✅ OK |
-| **Direct Management Inquiries** (`/contact`) | `200` | `98ms` | ✅ OK |
-| **Admin Security Gateway** (`/admin/login`) | `200` | `92ms` | ✅ OK |
+| **Homepage (Apple Scroller Hero & Lineup)** (`/`) | `200` | `1524ms` | ✅ OK |
+| **Band Roster & 3D Interactive Cards** (`/band`) | `200` | `265ms` | ✅ OK |
+| **Discography, Tracklists & Audio Player** (`/music`) | `200` | `505ms` | ✅ OK |
+| **Tour Dates & Stage Performances** (`/events`) | `200` | `136ms` | ✅ OK |
+| **News Archive & Press Releases** (`/news`) | `200` | `93ms` | ✅ OK |
+| **Official Concert Booking Form** (`/book`) | `200` | `111ms` | ✅ OK |
+| **Direct Management Inquiries** (`/contact`) | `200` | `128ms` | ✅ OK |
+| **Admin Security Gateway** (`/admin/login`) | `200` | `180ms` | ✅ OK |
 
 ---
 
