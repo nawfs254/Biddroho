@@ -425,8 +425,8 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                 position: 'relative',
                 zIndex: 10,
                 width: '100%',
-                maxWidth: 'min(1160px, 94vw)',
-                maxHeight: 'min(94vh, 700px)',
+                maxWidth: 'min(1180px, 94vw)',
+                maxHeight: 'min(92vh, 840px)',
                 backgroundColor: 'rgba(15, 15, 20, 0.98)',
                 border: '1px solid rgba(229, 9, 20, 0.45)',
                 borderRadius: '20px',
@@ -559,38 +559,37 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                 data-lenis-prevent="true"
                 className="member-modal-body"
                 style={{
-                  padding: 'clamp(0.75rem, 1.8vh, 1.35rem) clamp(1rem, 2vw, 1.85rem)',
+                  padding: 'clamp(1rem, 2vh, 1.6rem) clamp(1.2rem, 2.2vw, 2rem)',
                   display: 'grid',
-                  gridTemplateColumns: 'clamp(260px, 27vw, 340px) 1fr',
-                  gap: 'clamp(1rem, 2vw, 2rem)',
+                  gridTemplateColumns: 'clamp(280px, 32%, 380px) 1fr',
+                  gap: 'clamp(1.25rem, 2.5vw, 2.25rem)',
                   alignItems: 'stretch',
                   flex: '1 1 auto',
                   minHeight: 0,
-                  maxHeight: '100%',
+                  overflowY: 'auto',
                 }}
               >
                 {/* Left: Big Stage Portrait */}
                 <div
                   style={{
                     position: 'relative',
-                    aspectRatio: '3/4',
                     width: '100%',
-                    maxHeight: 'clamp(280px, 48vh, 440px)',
+                    height: '100%',
+                    minHeight: 'clamp(360px, 50vh, 520px)',
                     margin: '0 auto',
-                    borderRadius: '14px',
+                    borderRadius: '16px',
                     overflow: 'hidden',
                     border: '1px solid rgba(255, 255, 255, 0.12)',
                     boxShadow:
                       '0 20px 45px rgba(0, 0, 0, 0.8), 0 0 30px rgba(229, 9, 20, 0.15)',
                     backgroundColor: '#070709',
-                    alignSelf: 'center',
                   }}
                 >
                   <Image
                     src={selectedMember.image}
                     alt={selectedMember.name}
                     fill
-                    sizes="(max-width: 768px) 100vw, 340px"
+                    sizes="(max-width: 768px) 100vw, 400px"
                     priority
                     style={{
                       objectFit: 'cover',
@@ -651,9 +650,9 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                   style={{
                     display: 'flex',
                     flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: 'clamp(0.45rem, 1.1vh, 0.8rem)',
+                    gap: 'clamp(0.6rem, 1.4vh, 0.95rem)',
                     minWidth: 0,
+                    height: '100%',
                   }}
                 >
                   <div>
@@ -794,13 +793,15 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                   {/* Booking CTA Button */}
                   <div
                     style={{
-                      paddingTop: '0.55rem',
+                      marginTop: 'auto',
+                      paddingTop: '0.65rem',
                       borderTop: '1px solid var(--border-subtle)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       flexWrap: 'wrap',
                       gap: '0.75rem',
+                      flexShrink: 0,
                     }}
                   >
                     <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>

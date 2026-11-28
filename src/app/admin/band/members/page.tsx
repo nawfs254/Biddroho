@@ -41,11 +41,11 @@ export default function AdminBandMembersPage() {
       role: 'Guitarist',
       instrument: 'Guitars',
       bio: '',
-      joinedYear: 2024,
+      joinedYear: new Date().getFullYear(),
       image: '/assets/logo.png',
       quote: '',
       gear: ['Custom Rigs'],
-      gearString: 'Custom Rigs',
+      gearString: '',
       active: true,
       displayOrder: members.length + 1,
     });
@@ -54,12 +54,16 @@ export default function AdminBandMembersPage() {
   };
 
   const handleOpenEdit = (m: any) => {
+    const isDefaultGear = Array.isArray(m.gear) && (
+      m.gear.length === 0 ||
+      (m.gear.length === 1 && (m.gear[0] === 'Custom Rigs' || m.gear[0] === 'Custom Rig'))
+    );
     const gearList = Array.isArray(m.gear) && m.gear.length > 0 ? m.gear : ['Custom Rigs'];
     setEditingMember({
       ...m,
       quote: m.quote || '',
       gear: gearList,
-      gearString: Array.isArray(m.gear) && m.gear.length > 0 ? m.gear.join(', ') : '',
+      gearString: isDefaultGear ? '' : (Array.isArray(m.gear) ? m.gear.join(', ') : ''),
     });
     setIsNew(false);
     setModalOpen(true);
@@ -91,13 +95,17 @@ export default function AdminBandMembersPage() {
     e.preventDefault();
     try {
       let gearArray: string[] = [];
-      if (typeof editingMember.gearString === 'string') {
-        gearArray = editingMember.gearString
+      const rawGear = typeof editingMember.gearString === 'string' ? editingMember.gearString.trim() : '';
+      if (rawGear) {
+        gearArray = rawGear
           .split(',')
           .map((s: string) => s.trim())
           .filter(Boolean);
-      } else if (Array.isArray(editingMember.gear)) {
-        gearArray = editingMember.gear.map((s: string) => s.trim()).filter(Boolean);
+      } else if (Array.isArray(editingMember.gear) && editingMember.gear.length > 0) {
+        const isDefault = editingMember.gear.length === 1 && (editingMember.gear[0] === 'Custom Rigs' || editingMember.gear[0] === 'Custom Rig');
+        if (!isDefault && editingMember.gearString === undefined) {
+          gearArray = editingMember.gear.map((s: string) => s.trim()).filter(Boolean);
+        }
       }
 
       // If left blank or empty, default to 'Custom Rigs'
@@ -551,9 +559,9 @@ export default function AdminBandMembersPage() {
                 </label>
                 <input
                   type="text"
-                  value={editingMember.gearString !== undefined ? editingMember.gearString : (Array.isArray(editingMember.gear) ? editingMember.gear.join(', ') : '')}
+                  value={editingMember.gearString !== undefined ? editingMember.gearString : ''}
                   onChange={(e) => setEditingMember({ ...editingMember, gearString: e.target.value })}
-                  placeholder="e.g., Dingwall NG3 5-String, Darkglass Microtubes 900 (or leave blank for Custom Rigs)"
+                  placeholder="e.g., Dingwall NG3 5-String, Darkglass Microtubes 900 (leave blank for Custom Rigs)"
                   style={{
                     width: '100%',
                     padding: '8px 12px',
