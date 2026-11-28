@@ -387,11 +387,11 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
             style={{
               position: 'fixed',
               inset: 0,
-              zIndex: 9999,
+              zIndex: 100050,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: 'clamp(1rem, 3vw, 2.5rem)',
+              padding: 'clamp(0.75rem, 2vh, 1.5rem) clamp(0.75rem, 2vw, 1.5rem)',
               overscrollBehavior: 'contain',
             }}
             onWheel={(e) => e.stopPropagation()}
@@ -427,7 +427,7 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                 zIndex: 10,
                 width: '100%',
                 maxWidth: '880px',
-                maxHeight: '90vh',
+                maxHeight: 'min(90vh, calc(100dvh - 2rem))',
                 backgroundColor: 'rgba(15, 15, 20, 0.98)',
                 border: '1px solid rgba(229, 9, 20, 0.45)',
                 borderRadius: '20px',
@@ -457,9 +457,10 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  padding: '1rem 1.5rem',
+                  padding: '0.85rem 1.25rem',
                   borderBottom: '1px solid var(--border-subtle)',
-                  backgroundColor: 'rgba(10, 10, 14, 0.85)',
+                  backgroundColor: 'rgba(10, 10, 14, 0.95)',
+                  flexShrink: 0,
                 }}
               >
                 {/* Left: Architect Index */}
@@ -566,6 +567,9 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                     'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
                   gap: 'clamp(1.5rem, 3vw, 2.5rem)',
                   alignItems: 'start',
+                  flex: '1 1 auto',
+                  minHeight: 0,
+                  maxHeight: '100%',
                 }}
               >
                 {/* Left: Big Stage Portrait */}

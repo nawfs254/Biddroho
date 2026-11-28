@@ -55,6 +55,7 @@ export default function AdminBandMembersPage() {
   const handleOpenEdit = (m: any) => {
     setEditingMember({
       ...m,
+      quote: m.quote || '',
       gearString: Array.isArray(m.gear) ? m.gear.join(', ') : '',
     });
     setIsNew(false);
@@ -224,6 +225,28 @@ export default function AdminBandMembersPage() {
                   }}>
                     {m.bio}
                   </p>
+
+                  {m.quote && (
+                    <div style={{
+                      marginTop: '10px',
+                      padding: '6px 10px',
+                      backgroundColor: 'rgba(225, 29, 72, 0.08)',
+                      borderLeft: '2px solid #e11d48',
+                      borderRadius: '0 4px 4px 0',
+                    }}>
+                      <p style={{
+                        fontSize: '11px',
+                        color: '#f4f4f5',
+                        fontStyle: 'italic',
+                        margin: 0,
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis'
+                      }}>
+                        &ldquo;{m.quote}&rdquo;
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 <div style={{
@@ -285,7 +308,7 @@ export default function AdminBandMembersPage() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          zIndex: 100,
+          zIndex: 1000,
           padding: '24px'
         }}>
           <div style={{
@@ -454,6 +477,31 @@ export default function AdminBandMembersPage() {
                     borderRadius: '4px',
                     color: '#f4f4f5',
                     fontSize: '13px',
+                    outline: 'none',
+                    boxSizing: 'border-box'
+                  }}
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '11px', fontWeight: 600, color: '#a1a1aa', textTransform: 'uppercase', marginBottom: '6px' }}>
+                  <span>Signature Quote / Stage Creed</span>
+                  <span style={{ color: '#e11d48', fontSize: '10px', textTransform: 'none' }}>Rendered in highlighted red quote box on website</span>
+                </label>
+                <textarea
+                  rows={2}
+                  value={editingMember.quote || ''}
+                  onChange={(e) => setEditingMember({ ...editingMember, quote: e.target.value })}
+                  placeholder='e.g., "Every scream carries the weight of a thousand untold stories."'
+                  style={{
+                    width: '100%',
+                    padding: '8px 12px',
+                    backgroundColor: '#18181b',
+                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    borderRadius: '4px',
+                    color: '#f4f4f5',
+                    fontSize: '13px',
+                    fontStyle: 'italic',
                     outline: 'none',
                     boxSizing: 'border-box'
                   }}
