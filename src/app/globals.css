@@ -415,6 +415,28 @@ select.input-editorial option {
   z-index: 0;
 }
 
+/* Member Modal Widescreen & No-Scroll Optimization */
+.member-modal-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.member-modal-body::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .member-modal-body {
+    grid-template-columns: 1fr !important;
+    scrollbar-width: thin !important;
+  }
+  .member-modal-body::-webkit-scrollbar {
+    display: block !important;
+    width: 4px;
+  }
+}
+
 /* ============================================================
    PRINT OPTIMIZATION: Clean Statements & Audited Financial Reports
    ============================================================ */

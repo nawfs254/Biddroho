@@ -425,8 +425,8 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                 position: 'relative',
                 zIndex: 10,
                 width: '100%',
-                maxWidth: '880px',
-                maxHeight: 'min(90vh, calc(100dvh - 2rem))',
+                maxWidth: 'min(1160px, 94vw)',
+                maxHeight: 'min(94vh, 700px)',
                 backgroundColor: 'rgba(15, 15, 20, 0.98)',
                 border: '1px solid rgba(229, 9, 20, 0.45)',
                 borderRadius: '20px',
@@ -554,18 +554,16 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                 </div>
               </div>
 
-              {/* Modal Body (Scrollable if height exceeds) */}
+              {/* Modal Body (Widescreen No-Scroll Layout) */}
               <div
                 data-lenis-prevent="true"
+                className="member-modal-body"
                 style={{
-                  overflowY: 'auto',
-                  overscrollBehavior: 'contain',
-                  padding: 'clamp(1.25rem, 3vw, 2.25rem)',
+                  padding: 'clamp(0.75rem, 1.8vh, 1.35rem) clamp(1rem, 2vw, 1.85rem)',
                   display: 'grid',
-                  gridTemplateColumns:
-                    'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-                  gap: 'clamp(1.5rem, 3vw, 2.5rem)',
-                  alignItems: 'start',
+                  gridTemplateColumns: 'clamp(260px, 27vw, 340px) 1fr',
+                  gap: 'clamp(1rem, 2vw, 2rem)',
+                  alignItems: 'stretch',
                   flex: '1 1 auto',
                   minHeight: 0,
                   maxHeight: '100%',
@@ -577,21 +575,22 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                     position: 'relative',
                     aspectRatio: '3/4',
                     width: '100%',
-                    maxWidth: '360px',
+                    maxHeight: 'clamp(280px, 48vh, 440px)',
                     margin: '0 auto',
-                    borderRadius: '16px',
+                    borderRadius: '14px',
                     overflow: 'hidden',
                     border: '1px solid rgba(255, 255, 255, 0.12)',
                     boxShadow:
                       '0 20px 45px rgba(0, 0, 0, 0.8), 0 0 30px rgba(229, 9, 20, 0.15)',
                     backgroundColor: '#070709',
+                    alignSelf: 'center',
                   }}
                 >
                   <Image
                     src={selectedMember.image}
                     alt={selectedMember.name}
                     fill
-                    sizes="(max-width: 768px) 100vw, 360px"
+                    sizes="(max-width: 768px) 100vw, 340px"
                     priority
                     style={{
                       objectFit: 'cover',
@@ -613,23 +612,23 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                   <div
                     style={{
                       position: 'absolute',
-                      bottom: '1rem',
-                      left: '1rem',
-                      right: '1rem',
+                      bottom: '0.85rem',
+                      left: '0.85rem',
+                      right: '0.85rem',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       background: 'rgba(5, 5, 6, 0.88)',
                       backdropFilter: 'blur(10px)',
                       border: '1px solid rgba(229, 9, 20, 0.35)',
-                      padding: '0.4rem 0.85rem',
+                      padding: '0.35rem 0.75rem',
                       borderRadius: '6px',
                     }}
                   >
                     <span
                       style={{
                         fontFamily: 'var(--font-display)',
-                        fontSize: '0.82rem',
+                        fontSize: '0.78rem',
                         color: 'var(--crimson-base)',
                         letterSpacing: '0.12em',
                       }}
@@ -638,7 +637,7 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                     </span>
                     <span
                       style={{
-                        fontSize: '0.75rem',
+                        fontSize: '0.72rem',
                         color: 'var(--text-muted)',
                       }}
                     >
@@ -648,13 +647,21 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                 </div>
 
                 {/* Right: Full Biography, Creed & Equipment Arsenal */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: 'clamp(0.45rem, 1.1vh, 0.8rem)',
+                    minWidth: 0,
+                  }}
+                >
                   <div>
                     <span
                       style={{
                         color: 'var(--crimson-base)',
                         fontFamily: 'var(--font-display)',
-                        fontSize: '0.85rem',
+                        fontSize: '0.8rem',
                         letterSpacing: '0.18em',
                       }}
                     >
@@ -664,10 +671,10 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                     <h2
                       className="font-display"
                       style={{
-                        fontSize: 'clamp(2rem, 3.8vw, 3rem)',
+                        fontSize: 'clamp(1.75rem, 2.6vw, 2.5rem)',
                         color: '#ffffff',
                         lineHeight: 1.05,
-                        margin: '0.25rem 0 0.5rem',
+                        margin: '0.15rem 0 0.35rem',
                       }}
                     >
                       {selectedMember.name}
@@ -676,7 +683,7 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                     <div
                       style={{
                         color: 'var(--text-muted)',
-                        fontSize: '0.9rem',
+                        fontSize: '0.82rem',
                         fontWeight: 600,
                         textTransform: 'uppercase',
                         letterSpacing: '0.08em',
@@ -697,11 +704,11 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                   <div>
                     <div
                       style={{
-                        fontSize: '0.75rem',
+                        fontSize: '0.7rem',
                         letterSpacing: '0.15em',
                         color: 'var(--text-muted)',
                         fontFamily: 'var(--font-display)',
-                        marginBottom: '0.4rem',
+                        marginBottom: '0.2rem',
                       }}
                     >
                       ARTIST BIOGRAPHY
@@ -709,8 +716,8 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                     <p
                       style={{
                         color: 'var(--text-secondary)',
-                        fontSize: '0.95rem',
-                        lineHeight: 1.75,
+                        fontSize: '0.88rem',
+                        lineHeight: 1.5,
                         margin: 0,
                       }}
                     >
@@ -724,16 +731,16 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                       style={{
                         backgroundColor: 'rgba(229, 9, 20, 0.08)',
                         borderLeft: '3px solid var(--crimson-base)',
-                        padding: '0.85rem 1.15rem',
-                        borderRadius: '0 8px 8px 0',
+                        padding: '0.55rem 0.9rem',
+                        borderRadius: '0 6px 6px 0',
                       }}
                     >
                       <p
                         style={{
                           color: '#ffffff',
                           fontStyle: 'italic',
-                          fontSize: '0.9rem',
-                          lineHeight: 1.55,
+                          fontSize: '0.84rem',
+                          lineHeight: 1.4,
                           margin: 0,
                         }}
                       >
@@ -746,11 +753,11 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                   <div>
                     <div
                       style={{
-                        fontSize: '0.75rem',
+                        fontSize: '0.7rem',
                         letterSpacing: '0.15em',
                         color: 'var(--text-muted)',
                         fontFamily: 'var(--font-display)',
-                        marginBottom: '0.6rem',
+                        marginBottom: '0.35rem',
                       }}
                     >
                       RIG & WEAPONS SPECIFICATIONS
@@ -759,7 +766,7 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                       style={{
                         display: 'flex',
                         flexWrap: 'wrap',
-                        gap: '0.45rem',
+                        gap: '0.35rem',
                       }}
                     >
                       {(Array.isArray(selectedMember.gear) && selectedMember.gear.length > 0
@@ -772,8 +779,8 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                             backgroundColor: '#0a0a0f',
                             border: '1px solid rgba(255, 255, 255, 0.12)',
                             color: 'var(--text-primary)',
-                            padding: '0.3rem 0.75rem',
-                            fontSize: '0.78rem',
+                            padding: '0.22rem 0.6rem',
+                            fontSize: '0.74rem',
                             borderRadius: '4px',
                             letterSpacing: '0.02em',
                           }}
@@ -787,16 +794,16 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                   {/* Booking CTA Button */}
                   <div
                     style={{
-                      paddingTop: '0.75rem',
+                      paddingTop: '0.55rem',
                       borderTop: '1px solid var(--border-subtle)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       flexWrap: 'wrap',
-                      gap: '1rem',
+                      gap: '0.75rem',
                     }}
                   >
-                    <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                    <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                       Available for live performances & tours
                     </span>
                     <Link
@@ -804,14 +811,14 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                       onClick={() => setSelectedIndex(null)}
                       className="btn-primary"
                       style={{
-                        padding: '0.65rem 1.5rem',
-                        fontSize: '0.88rem',
+                        padding: '0.55rem 1.35rem',
+                        fontSize: '0.82rem',
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '0.4rem',
                       }}
                     >
-                      BOOK CONCERT <ArrowRight size={15} />
+                      BOOK CONCERT <ArrowRight size={14} />
                     </Link>
                   </div>
                 </div>
