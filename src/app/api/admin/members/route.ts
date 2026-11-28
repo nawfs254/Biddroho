@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { ObjectId } from 'mongodb';
 import { getDatabase } from '@/lib/mongodb';
 import { requirePermission } from '@/lib/permissions/rbac';
@@ -53,6 +54,11 @@ export async function POST(req: NextRequest) {
       resourceId: result.insertedId.toString(),
       metadata: { name: parsed.name, role: parsed.role },
     });
+
+    try {
+      revalidatePath('/band');
+      revalidatePath('/');
+    } catch {}
 
     return NextResponse.json(
       {

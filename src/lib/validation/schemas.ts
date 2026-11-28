@@ -105,7 +105,10 @@ export const memberSchema = z.object({
   bio: z.string().min(10, 'Biography is required'),
   joinedYear: z.coerce.number().min(2010).max(2030).default(2011),
   image: z.string().default('/assets/logo.png'),
-  gear: z.array(z.string()).default([]),
+  gear: z.preprocess(
+    (val) => (Array.isArray(val) && val.filter(Boolean).length > 0 ? val.filter(Boolean) : ['Custom Rigs']),
+    z.array(z.string()).default(['Custom Rigs'])
+  ),
   quote: z.string().default(''),
   socials: z.object({
     instagram: z.string().optional(),

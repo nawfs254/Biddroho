@@ -13,7 +13,8 @@ import {
 import { getMembers } from "@/lib/dataService";
 import BandRosterClient from "@/components/BandRosterClient";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "Band & Official Lineup",

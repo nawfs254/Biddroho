@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { ObjectId } from 'mongodb';
 import { getDatabase } from '@/lib/mongodb';
 import { requirePermission } from '@/lib/permissions/rbac';
@@ -65,6 +66,11 @@ export async function PUT(
       metadata: { name: parsed.name, role: parsed.role },
     });
 
+    try {
+      revalidatePath('/band');
+      revalidatePath('/');
+    } catch {}
+
     return NextResponse.json({
       success: true,
       message: 'Member profile updated successfully.',
@@ -104,6 +110,11 @@ export async function DELETE(
       resourceId: id,
       metadata: { name: existing.name },
     });
+
+    try {
+      revalidatePath('/band');
+      revalidatePath('/');
+    } catch {}
 
     return NextResponse.json({
       success: true,

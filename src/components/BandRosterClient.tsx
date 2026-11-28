@@ -288,56 +288,55 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                     gap: '0.5rem',
                   }}
                 >
-                  {member.gear && member.gear.length > 0 ? (
-                    <div
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: '0.3rem',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <span
                       style={{
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        gap: '0.3rem',
-                        alignItems: 'center',
+                        fontSize: '0.62rem',
+                        color: 'var(--text-muted)',
+                        fontFamily: 'var(--font-display)',
+                        letterSpacing: '0.1em',
+                        marginRight: '0.15rem',
                       }}
                     >
+                      RIG:
+                    </span>
+                    {(Array.isArray(member.gear) && member.gear.length > 0
+                      ? member.gear
+                      : ['Custom Rigs']
+                    ).slice(0, 2).map((gearItem: any, gIdx: any) => (
                       <span
+                        key={gIdx}
                         style={{
-                          fontSize: '0.62rem',
-                          color: 'var(--text-muted)',
-                          fontFamily: 'var(--font-display)',
-                          letterSpacing: '0.1em',
-                          marginRight: '0.15rem',
+                          backgroundColor: '#0a0a0e',
+                          border: '1px solid var(--border-subtle)',
+                          color: 'var(--text-secondary)',
+                          padding: '0.12rem 0.45rem',
+                          fontSize: '0.68rem',
+                          borderRadius: '3px',
                         }}
                       >
-                        RIG:
+                        {gearItem}
                       </span>
-                      {member.gear.slice(0, 2).map((gearItem: any, gIdx: any) => (
-                        <span
-                          key={gIdx}
-                          style={{
-                            backgroundColor: '#0a0a0e',
-                            border: '1px solid var(--border-subtle)',
-                            color: 'var(--text-secondary)',
-                            padding: '0.12rem 0.45rem',
-                            fontSize: '0.68rem',
-                            borderRadius: '3px',
-                          }}
-                        >
-                          {gearItem}
-                        </span>
-                      ))}
-                      {member.gear.length > 2 && (
-                        <span
-                          style={{
-                            fontSize: '0.65rem',
-                            color: 'var(--crimson-base)',
-                            fontFamily: 'var(--font-display)',
-                          }}
-                        >
-                          +{member.gear.length - 2}
-                        </span>
-                      )}
-                    </div>
-                  ) : (
-                    <div />
-                  )}
+                    ))}
+                    {member.gear && member.gear.length > 2 && (
+                      <span
+                        style={{
+                          fontSize: '0.65rem',
+                          color: 'var(--crimson-base)',
+                          fontFamily: 'var(--font-display)',
+                        }}
+                      >
+                        +{member.gear.length - 2}
+                      </span>
+                    )}
+                  </div>
 
                   {/* Expand Hint */}
                   <span
@@ -744,45 +743,46 @@ export default function BandRosterClient({ members }: BandRosterClientProps) {
                   )}
 
                   {/* Gear & Weapons Arsenal */}
-                  {selectedMember.gear && selectedMember.gear.length > 0 && (
-                    <div>
-                      <div
-                        style={{
-                          fontSize: '0.75rem',
-                          letterSpacing: '0.15em',
-                          color: 'var(--text-muted)',
-                          fontFamily: 'var(--font-display)',
-                          marginBottom: '0.6rem',
-                        }}
-                      >
-                        RIG & WEAPONS SPECIFICATIONS
-                      </div>
-                      <div
-                        style={{
-                          display: 'flex',
-                          flexWrap: 'wrap',
-                          gap: '0.45rem',
-                        }}
-                      >
-                        {selectedMember.gear.map((gearItem: any, gIdx: any) => (
-                          <span
-                            key={gIdx}
-                            style={{
-                              backgroundColor: '#0a0a0f',
-                              border: '1px solid rgba(255, 255, 255, 0.12)',
-                              color: 'var(--text-primary)',
-                              padding: '0.3rem 0.75rem',
-                              fontSize: '0.78rem',
-                              borderRadius: '4px',
-                              letterSpacing: '0.02em',
-                            }}
-                          >
-                            {gearItem}
-                          </span>
-                        ))}
-                      </div>
+                  <div>
+                    <div
+                      style={{
+                        fontSize: '0.75rem',
+                        letterSpacing: '0.15em',
+                        color: 'var(--text-muted)',
+                        fontFamily: 'var(--font-display)',
+                        marginBottom: '0.6rem',
+                      }}
+                    >
+                      RIG & WEAPONS SPECIFICATIONS
                     </div>
-                  )}
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '0.45rem',
+                      }}
+                    >
+                      {(Array.isArray(selectedMember.gear) && selectedMember.gear.length > 0
+                        ? selectedMember.gear
+                        : ['Custom Rigs']
+                      ).map((gearItem: any, gIdx: any) => (
+                        <span
+                          key={gIdx}
+                          style={{
+                            backgroundColor: '#0a0a0f',
+                            border: '1px solid rgba(255, 255, 255, 0.12)',
+                            color: 'var(--text-primary)',
+                            padding: '0.3rem 0.75rem',
+                            fontSize: '0.78rem',
+                            borderRadius: '4px',
+                            letterSpacing: '0.02em',
+                          }}
+                        >
+                          {gearItem}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
 
                   {/* Booking CTA Button */}
                   <div

@@ -44,7 +44,8 @@ export default function AdminBandMembersPage() {
       joinedYear: 2024,
       image: '/assets/logo.png',
       quote: '',
-      gear: ['Custom Rig'],
+      gear: ['Custom Rigs'],
+      gearString: 'Custom Rigs',
       active: true,
       displayOrder: members.length + 1,
     });
@@ -53,10 +54,12 @@ export default function AdminBandMembersPage() {
   };
 
   const handleOpenEdit = (m: any) => {
+    const gearList = Array.isArray(m.gear) && m.gear.length > 0 ? m.gear : ['Custom Rigs'];
     setEditingMember({
       ...m,
       quote: m.quote || '',
-      gearString: Array.isArray(m.gear) ? m.gear.join(', ') : '',
+      gear: gearList,
+      gearString: Array.isArray(m.gear) && m.gear.length > 0 ? m.gear.join(', ') : '',
     });
     setIsNew(false);
     setModalOpen(true);
@@ -87,9 +90,20 @@ export default function AdminBandMembersPage() {
   const handleSaveModal = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const gearArray = editingMember.gearString
-        ? editingMember.gearString.split(',').map((s: string) => s.trim()).filter(Boolean)
-        : editingMember.gear || [];
+      let gearArray: string[] = [];
+      if (typeof editingMember.gearString === 'string') {
+        gearArray = editingMember.gearString
+          .split(',')
+          .map((s: string) => s.trim())
+          .filter(Boolean);
+      } else if (Array.isArray(editingMember.gear)) {
+        gearArray = editingMember.gear.map((s: string) => s.trim()).filter(Boolean);
+      }
+
+      // If left blank or empty, default to 'Custom Rigs'
+      if (gearArray.length === 0) {
+        gearArray = ['Custom Rigs'];
+      }
 
       const payload = {
         name: editingMember.name,
@@ -247,6 +261,28 @@ export default function AdminBandMembersPage() {
                       </p>
                     </div>
                   )}
+
+                  {/* Gear / Rig pills on admin card */}
+                  <div style={{ marginTop: '10px', display: 'flex', flexWrap: 'wrap', gap: '4px', alignItems: 'center' }}>
+                    <span style={{ fontSize: '10px', color: '#71717a', textTransform: 'uppercase', letterSpacing: '0.05em', marginRight: '2px' }}>
+                      Rig:
+                    </span>
+                    {(Array.isArray(m.gear) && m.gear.length > 0 ? m.gear : ['Custom Rigs']).map((g: string, idx: number) => (
+                      <span
+                        key={idx}
+                        style={{
+                          fontSize: '10px',
+                          color: '#e4e4e7',
+                          backgroundColor: '#18181b',
+                          border: '1px solid rgba(255, 255, 255, 0.1)',
+                          padding: '2px 6px',
+                          borderRadius: '3px',
+                        }}
+                      >
+                        {g}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
                 <div style={{
@@ -509,14 +545,15 @@ export default function AdminBandMembersPage() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, color: '#a1a1aa', textTransform: 'uppercase', marginBottom: '6px' }}>
-                  Gear Rig (Comma-separated)
+                <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '11px', fontWeight: 600, color: '#a1a1aa', textTransform: 'uppercase', marginBottom: '6px' }}>
+                  <span>Gear Rig (Comma-separated)</span>
+                  <span style={{ color: '#71717a', fontSize: '10px', textTransform: 'none' }}>Leave blank to show &quot;Custom Rigs&quot;</span>
                 </label>
                 <input
                   type="text"
                   value={editingMember.gearString !== undefined ? editingMember.gearString : (Array.isArray(editingMember.gear) ? editingMember.gear.join(', ') : '')}
                   onChange={(e) => setEditingMember({ ...editingMember, gearString: e.target.value })}
-                  placeholder="ESP E-II, Peavey 6505+, Darkglass..."
+                  placeholder="e.g., Dingwall NG3 5-String, Darkglass Microtubes 900 (or leave blank for Custom Rigs)"
                   style={{
                     width: '100%',
                     padding: '8px 12px',
