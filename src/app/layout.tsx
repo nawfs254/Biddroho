@@ -27,27 +27,34 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://biddroho.com'),
+  metadataBase: new URL('https://www.biddroho.com'),
   title: {
-    default: 'BIDDROHO | Official Digital Home of the Heavy Rock Band',
+    default: 'BIDDROHO | Best Emerging Heavy Rock Band of Bangladesh',
     template: '%s | BIDDROHO Official'
   },
-  description: 'The official digital sanctuary of BIDDROHO. Heavy guitars, raw rebellion, and anthemic Bengali rock forged since 2011. Stream discography, tour dates, media, band biography and booking.',
+  description: 'BIDDROHO is one of the premier heavy rock bands of Bangladesh. Founded in Dhaka in 2011, crafting anthemic Bengali rock, blistering riffs, and raw street rebellion. Stream official discography, concert tour dates, and booking.',
   keywords: [
+    'best bands of bangladesh',
+    'emerging bands of bangladesh',
+    'top rock bands in bangladesh',
+    'bangladeshi rock band',
+    'heavy rock bangladesh',
+    'bengali rock music',
+    'bangla metal bands',
+    'rock band dhaka',
     'BIDDROHO',
     'Biddroho Band',
-    'Bangladeshi Rock Band',
-    'Heavy Rock',
-    'Bengali Rock',
-    'Bangla Metal',
-    'Rock Music Dhaka',
     'Chhinno Prohor',
-    'Srijon',
-    'Mahir',
-    'Alvi',
-    'Aurko',
-    'Arnob',
-    'Ridoy'
+    'best bangladeshi rock bands 2026',
+    'underground rock band bangladesh',
+    'Srijon Tawsif Hossain',
+    'Sayed Alvi Haque',
+    'Mahir Sakib',
+    'Zhasid Hasan Aurko',
+    'Nawfs Ul Ahsun Arnob',
+    'Yasin Ridoy',
+    'Tanim Reza',
+    'Mahi Karim Adifaah'
   ],
   authors: [{ name: 'BIDDROHO' }],
   creator: 'BIDDROHO',
@@ -55,10 +62,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://biddroho.com',
+    url: 'https://www.biddroho.com',
     siteName: 'BIDDROHO Official',
-    title: 'BIDDROHO | Official Digital Home',
-    description: 'Unapologetic energy. Heavy guitars. Raw rebellion. The official digital home of BIDDROHO.',
+    title: 'BIDDROHO | Best Emerging Heavy Rock Band of Bangladesh',
+    description: 'Unapologetic energy. Heavy guitars. Raw street rebellion. The official digital sanctuary of BIDDROHO — forged in Dhaka since 2011.',
     images: [
       {
         url: '/assets/hero_live.jpg',
@@ -70,13 +77,20 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BIDDROHO | Official Band Website',
+    title: 'BIDDROHO | Emerging Heavy Rock Band of Bangladesh',
     description: 'Official digital home of heavy rock band BIDDROHO.',
     images: ['/assets/hero_live.jpg']
   },
   robots: {
     index: true,
-    follow: true
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   verification: {
     google: 'googleba93fe0fc7989131',
@@ -98,6 +112,46 @@ import { isDatabaseConnected } from '@/lib/mongodb';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicGroup',
+  name: 'BIDDROHO',
+  alternateName: ['Biddroho Band', 'BIDDROHO Official', 'The Architects of Rebellion'],
+  url: 'https://www.biddroho.com',
+  logo: 'https://www.biddroho.com/assets/logo.png',
+  image: 'https://www.biddroho.com/assets/hero_live.jpg',
+  description:
+    'One of the premier emerging heavy rock bands of Bangladesh. Founded in Dhaka in 2011, BIDDROHO creates raw, unapologetic Bengali heavy rock and metal with blistering guitar riffs and powerful stage performances.',
+  foundingDate: '2011',
+  foundingLocation: {
+    '@type': 'City',
+    name: 'Dhaka',
+    addressCountry: 'Bangladesh',
+  },
+  genre: [
+    'Heavy Rock',
+    'Bangladeshi Rock',
+    'Bengali Rock',
+    'Alternative Metal',
+    'Hard Rock',
+  ],
+  sameAs: [
+    'https://www.facebook.com/biddroho',
+    'https://www.youtube.com/@biddroho',
+    'https://www.instagram.com/biddroho',
+  ],
+  member: [
+    { '@type': 'Person', name: 'Srijon Tawsif Hossain', jobTitle: 'Lead Vocals & Founder' },
+    { '@type': 'Person', name: 'Sayed Alvi Haque', jobTitle: 'Lead Guitars' },
+    { '@type': 'Person', name: 'Mahir Sakib', jobTitle: 'Guitars' },
+    { '@type': 'Person', name: 'Zhasid Hasan Aurko', jobTitle: 'Bass Guitars' },
+    { '@type': 'Person', name: 'Nawfs Ul Ahsun Arnob', jobTitle: 'Keyboards & Synthesizers' },
+    { '@type': 'Person', name: 'Yasin Ridoy', jobTitle: 'Drums' },
+    { '@type': 'Person', name: 'Tanim Reza', jobTitle: 'Lyricist' },
+    { '@type': 'Person', name: 'Mahi Karim Adifaah', jobTitle: 'Band Manager & PR Head' },
+  ],
+};
+
 export default async function RootLayout({
   children,
 }: {
@@ -107,7 +161,12 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <head />
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className={`${bebasNeue.variable} ${syne.variable} ${plusJakartaSans.variable}`} style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         {isConnected ? (
           <AppShell>{children}</AppShell>
