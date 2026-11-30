@@ -56,12 +56,14 @@ function Architect3DCard({
   });
 
   const rotateY = useTransform(activeProgress, (val: number) => {
+    if (isMobile) return 0;
     const diff = index - val;
     // Curved facing toward center viewer
     return Math.max(-48, Math.min(48, -diff * 30));
   });
 
   const z = useTransform(activeProgress, (val: number) => {
+    if (isMobile) return 0;
     const diff = Math.abs(index - val);
     // Center card steps forward into the spotlight; side cards recede
     return -diff * 140;
@@ -99,7 +101,8 @@ function Architect3DCard({
         zIndex,
         width: isMobile ? '225px' : 'clamp(260px, 20vw, 310px)',
         height: isMobile ? '310px' : 'clamp(385px, 52vh, 440px)',
-        transformStyle: 'preserve-3d',
+        transformStyle: isMobile ? 'flat' : 'preserve-3d',
+        willChange: 'transform, opacity',
         cursor: 'pointer',
       }}
     >
@@ -112,9 +115,11 @@ function Architect3DCard({
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: isActive ? 'rgba(18, 18, 24, 0.95)' : 'rgba(12, 12, 16, 0.82)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
+          backgroundColor: isMobile
+            ? (isActive ? '#14141a' : '#0d0d12')
+            : (isActive ? 'rgba(18, 18, 24, 0.95)' : 'rgba(12, 12, 16, 0.82)'),
+          backdropFilter: isMobile ? 'none' : 'blur(20px)',
+          WebkitBackdropFilter: isMobile ? 'none' : 'blur(20px)',
           border: isActive
             ? '1.5px solid rgba(229, 9, 20, 0.65)'
             : '1px solid rgba(255, 255, 255, 0.1)',
@@ -422,7 +427,7 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
       ref={containerRef}
       style={{
         position: 'relative',
-        height: '320vh',
+        height: isMobile ? '190vh' : '320vh',
         backgroundColor: '#060608',
         borderTop: '1px solid var(--border-subtle)',
         borderBottom: '1px solid var(--border-subtle)',
@@ -468,7 +473,7 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
               height: '450px',
               background:
                 'radial-gradient(circle, rgba(229, 9, 20, 0.18) 0%, rgba(229, 9, 20, 0.05) 50%, transparent 75%)',
-              filter: 'blur(80px)',
+              filter: isMobile ? 'none' : 'blur(80px)',
             }}
           />
 
@@ -607,7 +612,7 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
             position: 'relative',
             width: '100%',
             height: isMobile ? '325px' : 'clamp(405px, 55vh, 465px)',
-            perspective: '1300px',
+            perspective: isMobile ? 'none' : '1300px',
             perspectiveOrigin: 'center center',
             overflow: 'visible',
             zIndex: 5,

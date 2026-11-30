@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useTransform } from "framer-motion";
@@ -45,17 +45,21 @@ export default function AppleHeroScroller({
   latestRelease,
 }: AppleHeroScrollerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
   const release = latestRelease || RELEASES_DATA[0];
   const hasRelease = true;
 
-  // Track scroll through the 240vh container with live hardware-accurate scroll
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  // Track scroll through the container with live hardware-accurate scroll
   const scrollYProgress = useLiveContainerScroll(containerRef, {
     startOffset: 0,
   });
-
-  if (typeof window !== "undefined") {
-    (window as any).__heroProgress = scrollYProgress;
-  }
 
   // Hero transformations (only morph if an album exists to reveal)
   const heroOpacity = useTransform(scrollYProgress, [0, 0.32], [1, 0]);
@@ -82,7 +86,7 @@ export default function AppleHeroScroller({
       ref={containerRef}
       style={{
         position: "relative",
-        height: hasRelease ? "240vh" : "calc(100vh - 10px)",
+        height: hasRelease ? (isMobile ? "165vh" : "240vh") : "calc(100vh - 10px)",
         backgroundColor: "#050506",
         marginTop: "-80px",
         touchAction: "pan-y",
@@ -112,6 +116,7 @@ export default function AppleHeroScroller({
             scale: heroScale,
             borderRadius: heroRadius,
             overflow: "hidden",
+            willChange: "transform, opacity",
           }}
         >
           {/* Background Live Concert Visual */}
@@ -170,7 +175,7 @@ export default function AppleHeroScroller({
               height: "400px",
               background:
                 "radial-gradient(circle, rgba(229, 9, 20, 0.22) 0%, transparent 70%)",
-              filter: "blur(80px)",
+              filter: isMobile ? "none" : "blur(80px)",
               pointerEvents: "none",
             }}
           />
@@ -197,9 +202,9 @@ export default function AppleHeroScroller({
                 alignItems: "center",
                 gap: "0.85rem",
                 marginBottom: "1.25rem",
-                backgroundColor: "rgba(5, 5, 6, 0.75)",
-                backdropFilter: "blur(12px)",
-                WebkitBackdropFilter: "blur(12px)",
+                backgroundColor: isMobile ? "#0a0a0d" : "rgba(5, 5, 6, 0.75)",
+                backdropFilter: isMobile ? "none" : "blur(12px)",
+                WebkitBackdropFilter: isMobile ? "none" : "blur(12px)",
                 border: "1px solid var(--border-subtle)",
                 padding: "0.45rem 1.35rem",
                 borderRadius: "999px",
@@ -337,6 +342,7 @@ export default function AppleHeroScroller({
               opacity: albumOpacity,
               scale: albumScale,
               y: albumY,
+              willChange: "transform, opacity",
               pointerEvents: useTransform(scrollYProgress, (v: number) =>
                 v < 0.22 ? "none" : "auto",
               ),
@@ -358,6 +364,9 @@ export default function AppleHeroScroller({
                     padding: 1.25rem 1rem !important;
                     max-height: 86vh !important;
                     overflow: visible !important;
+                    backdrop-filter: none !important;
+                    -webkit-backdrop-filter: none !important;
+                    background: #111116 !important;
                   }
                   .hero-album-vinyl-box {
                     max-width: 175px !important;

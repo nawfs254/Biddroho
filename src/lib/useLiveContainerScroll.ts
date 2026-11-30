@@ -9,9 +9,9 @@ interface ScrollOptions {
 }
 
 /**
- * Ultra-robust, hardware-accurate scroll progress tracker for mobile & desktop.
- * Measures element viewport position directly via requestAnimationFrame and scroll listeners,
- * completely immune to mobile touch inertial throttling and varying window.scrollY implementations.
+ * Ultra-performance, hardware-accelerated scroll progress tracker.
+ * Only measures DOM metrics on actual scroll/touchmove events using a single
+ * scheduled animation frame, completely eliminating infinite main-thread layout thrashing.
  */
 export function useLiveContainerScroll(
   containerRef: React.RefObject<HTMLElement | null>,
@@ -24,9 +24,11 @@ export function useLiveContainerScroll(
 
   useEffect(() => {
     let lastProgress = -1;
-    let rafId: number;
+    let isScheduled = false;
+    let rafId: number | null = null;
 
     const measure = () => {
+      isScheduled = false;
       const el = containerRef.current;
       if (!el) return;
 
@@ -35,17 +37,12 @@ export function useLiveContainerScroll(
 
       let val = 0;
       if (mode === 'reveal') {
-        // Starts revealing when element enters 88% of viewport
-        // Finishes gradually as user scrolls comfortably through the section
         const startY = windowH * 0.88;
         const endY = -windowH * 0.08;
         const totalDistance = Math.max(startY - endY, 1);
         const currentDistance = startY - rect.top;
         val = Math.min(Math.max(currentDistance / totalDistance, 0), 1);
       } else {
-        // Sticky container mode:
-        // Progress 0 when container top reaches startOff (e.g. 0 or 80px)
-        // Progress 1 when container has scrolled through its entire scrollable length
         const total = el.offsetHeight - windowH + startOff;
         if (total > 0) {
           const current = -(rect.top - startOff);
@@ -56,39 +53,38 @@ export function useLiveContainerScroll(
       if (Math.abs(val - lastProgress) > 0.0005) {
         lastProgress = val;
         progress.set(val);
-        console.log('[LIVE_SCROLL]', mode, 'val:', val.toFixed(3), 'rectTop:', Math.round(rect.top));
       }
     };
 
-    // Continuous tick during touch gestures and momentum scrolling
-    const tick = () => {
-      measure();
-      rafId = requestAnimationFrame(tick);
+    const scheduleMeasure = () => {
+      if (!isScheduled) {
+        isScheduled = true;
+        rafId = requestAnimationFrame(measure);
+      }
     };
-    rafId = requestAnimationFrame(tick);
 
-    window.addEventListener('scroll', measure, { passive: true });
-    document.addEventListener('scroll', measure, { passive: true });
-    window.addEventListener('touchmove', measure, { passive: true });
-    window.addEventListener('resize', measure, { passive: true });
+    // Initial measurement
+    scheduleMeasure();
+
+    window.addEventListener('scroll', scheduleMeasure, { passive: true });
+    window.addEventListener('touchmove', scheduleMeasure, { passive: true });
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
 
     // Lenis listener if available
     const lenis = typeof window !== 'undefined' ? (window as any).__lenis : null;
     if (lenis && typeof lenis.on === 'function') {
-      lenis.on('scroll', measure);
+      lenis.on('scroll', scheduleMeasure);
     }
 
-    // Initial calculations
-    measure();
-
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', measure);
-      document.removeEventListener('scroll', measure);
-      window.removeEventListener('touchmove', measure);
-      window.removeEventListener('resize', measure);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener('scroll', scheduleMeasure);
+      window.removeEventListener('touchmove', scheduleMeasure);
+      window.removeEventListener('resize', scheduleMeasure);
       if (lenis && typeof lenis.off === 'function') {
-        lenis.off('scroll', measure);
+        lenis.off('scroll', scheduleMeasure);
       }
     };
   }, [containerRef, startOff, mode, progress]);

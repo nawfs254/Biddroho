@@ -10,9 +10,10 @@ interface WordProps {
   range: [number, number];
   progress: any;
   isAccent?: boolean;
+  isMobile?: boolean;
 }
 
-function Word({ word, range, progress, isAccent }: WordProps) {
+function Word({ word, range, progress, isAccent, isMobile }: WordProps) {
   const opacity = useTransform(progress, range, [isAccent ? 0.95 : 0.75, 1]);
   const color = useTransform(progress, range, [
     isAccent ? "#ff757b" : "rgba(228, 228, 231, 0.82)",
@@ -30,11 +31,12 @@ function Word({ word, range, progress, isAccent }: WordProps) {
       style={{
         opacity,
         color,
-        scale,
-        textShadow,
+        scale: isMobile ? 1 : scale,
+        textShadow: isMobile ? "none" : textShadow,
         display: "inline-block",
         marginRight: "0.28em",
-        transition: "text-shadow 0.2s ease",
+        willChange: "opacity, color",
+        transition: isMobile ? "none" : "text-shadow 0.2s ease",
       }}
     >
       {word}
@@ -44,6 +46,14 @@ function Word({ word, range, progress, isAccent }: WordProps) {
 
 export default function AppleTextReveal() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   const scrollYProgress = useLiveContainerScroll(containerRef, {
     mode: "reveal",
@@ -93,7 +103,7 @@ export default function AppleTextReveal() {
           background:
             "radial-gradient(ellipse at center, rgba(229, 9, 20, 0.08) 0%, transparent 70%)",
           pointerEvents: "none",
-          filter: "blur(60px)",
+          filter: isMobile ? "none" : "blur(60px)",
         }}
       />
 
@@ -155,6 +165,7 @@ export default function AppleTextReveal() {
                 range={[start, end]}
                 progress={scrollYProgress}
                 isAccent={isAccent}
+                isMobile={isMobile}
               />
             );
           })}
@@ -181,9 +192,9 @@ export default function AppleTextReveal() {
                 transition={{ delay: idx * 0.1, duration: 0.5 }}
                 whileHover={{ y: -4, borderColor: "rgba(229, 9, 20, 0.4)" }}
                 style={{
-                  background: "rgba(15, 15, 20, 0.6)",
-                  backdropFilter: "blur(12px)",
-                  WebkitBackdropFilter: "blur(12px)",
+                  background: isMobile ? "#0f0f14" : "rgba(15, 15, 20, 0.6)",
+                  backdropFilter: isMobile ? "none" : "blur(12px)",
+                  WebkitBackdropFilter: isMobile ? "none" : "blur(12px)",
                   border: "1px solid rgba(255, 255, 255, 0.08)",
                   borderRadius: "16px",
                   padding: "1.5rem 1.25rem",
