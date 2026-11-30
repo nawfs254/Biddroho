@@ -78,6 +78,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true
   },
+  verification: {
+    google: 'googleba93fe0fc7989131',
+  },
   icons: {
     icon: [
       { url: '/assets/logo.png', type: 'image/png' },
