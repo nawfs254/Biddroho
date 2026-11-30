@@ -159,7 +159,8 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const isConnected = await isDatabaseConnected();
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const gaId = process.env.NEXT_PUBLIC_GA_ID || 'GTM-5CS63SZ5';
+  const isGtm = gaId.startsWith('GTM-');
 
   return (
     <html lang="en">
@@ -171,10 +172,14 @@ export default async function RootLayout({
         {gaId && (
           <>
             <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              src={
+                isGtm
+                  ? `https://www.googletagmanager.com/gtm.js?id=${gaId}`
+                  : `https://www.googletagmanager.com/gtag/js?id=${gaId}`
+              }
               strategy="afterInteractive"
             />
-            <Script id="google-analytics" strategy="afterInteractive">
+            <Script id="google-tag" strategy="afterInteractive">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
