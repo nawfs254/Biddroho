@@ -16,9 +16,11 @@ import {
   Sparkles,
   Volume2,
   Disc,
+  Maximize2,
 } from 'lucide-react';
 import { BandMember } from '@/lib/dataService';
 import { BAND_MEMBERS } from '@/data/mockData';
+import BandMemberModal from '@/components/BandMemberModal';
 
 interface AppleHorizontalReelProps {
   members?: BandMember[];
@@ -31,6 +33,7 @@ interface CardProps {
   activeProgress: any;
   isActive: boolean;
   onSelect: () => void;
+  onExpand: () => void;
   isMobile?: boolean;
 }
 
@@ -41,10 +44,11 @@ function Architect3DCard({
   activeProgress,
   isActive,
   onSelect,
+  onExpand,
   isMobile,
 }: CardProps) {
   // Smooth continuous 3D transforms based on distance from center
-  const spacing = isMobile ? 185 : 290;
+  const spacing = isMobile ? 190 : 310;
   const x = useTransform(activeProgress, (val: number) => {
     const diff = index - val;
     // Curved amphitheater horizontal layout
@@ -81,7 +85,7 @@ function Architect3DCard({
 
   return (
     <motion.div
-      onClick={!isActive ? onSelect : undefined}
+      onClick={isActive ? onExpand : onSelect}
       style={{
         position: 'absolute',
         top: '50%',
@@ -93,10 +97,10 @@ function Architect3DCard({
         scale,
         opacity,
         zIndex,
-        width: isMobile ? '215px' : 'clamp(240px, 18vw, 290px)',
-        height: isMobile ? '265px' : 'clamp(350px, 48vh, 400px)',
+        width: isMobile ? '225px' : 'clamp(260px, 20vw, 310px)',
+        height: isMobile ? '310px' : 'clamp(385px, 52vh, 440px)',
         transformStyle: 'preserve-3d',
-        cursor: isActive ? 'default' : 'pointer',
+        cursor: 'pointer',
       }}
     >
       <div
@@ -108,7 +112,7 @@ function Architect3DCard({
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: isActive ? 'rgba(18, 18, 24, 0.92)' : 'rgba(12, 12, 16, 0.78)',
+          backgroundColor: isActive ? 'rgba(18, 18, 24, 0.95)' : 'rgba(12, 12, 16, 0.82)',
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
           border: isActive
@@ -136,12 +140,12 @@ function Architect3DCard({
           />
         )}
 
-        {/* Portrait Image (Top-Aligned for clear face view) */}
+        {/* Large Stage Portrait Photo (Takes 70-73% of the card) */}
         <div
           style={{
             position: 'relative',
             width: '100%',
-            height: isMobile ? '50%' : '52%',
+            height: isMobile ? '70%' : '73%',
             backgroundColor: '#050506',
             overflow: 'hidden',
           }}
@@ -150,22 +154,23 @@ function Architect3DCard({
             src={member.image}
             alt={member.name}
             fill
-            sizes="340px"
+            sizes="(max-width: 768px) 240px, 340px"
+            priority={index <= 2}
             style={{
               objectFit: 'cover',
               objectPosition: 'center top',
-              filter: isActive ? 'brightness(1.05) contrast(1.05)' : 'brightness(0.7) contrast(1)',
+              filter: isActive ? 'brightness(1.05) contrast(1.05)' : 'brightness(0.75) contrast(1)',
               transition: 'filter 0.4s ease',
             }}
           />
 
-          {/* Gradients to blend smoothly into info container */}
+          {/* Smooth bottom shadow blending into text info */}
           <div
             style={{
               position: 'absolute',
               inset: 0,
               background:
-                'linear-gradient(180deg, transparent 40%, rgba(12,12,16,0.6) 75%, rgba(12,12,16,0.98) 100%)',
+                'linear-gradient(180deg, transparent 45%, rgba(12,12,16,0.6) 80%, rgba(12,12,16,0.98) 100%)',
             }}
           />
 
@@ -203,19 +208,18 @@ function Architect3DCard({
               borderRadius: '4px',
             }}
           >
-            // {member.instrument.toUpperCase()}
+            // {member.instrument ? member.instrument.toUpperCase() : 'MUSICIAN'}
           </div>
         </div>
 
-        {/* Member Details */}
+        {/* Clean, Minimal Member Details (Show Less Data, Expand for Full Details) */}
         <div
           style={{
-            padding: isMobile ? '0.65rem 0.85rem 0.75rem' : '1rem 1.15rem 1.15rem',
+            padding: isMobile ? '0.65rem 0.85rem 0.75rem' : '0.85rem 1.15rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
             flex: 1,
-            gap: isMobile ? '0.2rem' : '0.35rem',
           }}
         >
           <div>
@@ -255,60 +259,19 @@ function Architect3DCard({
               style={{
                 fontSize: isMobile ? '1.15rem' : 'clamp(1.25rem, 1.8vw, 1.55rem)',
                 color: '#ffffff',
-                lineHeight: 1.1,
-                margin: isMobile ? '0 0 0.2rem' : '0 0 0.35rem',
+                lineHeight: 1.15,
+                margin: '0.15rem 0 0',
                 letterSpacing: '0.03em',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
               }}
             >
               {member.name}
             </h3>
-
-            <p
-              style={{
-                fontSize: isMobile ? '0.72rem' : '0.78rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.35,
-                margin: 0,
-                display: '-webkit-box',
-                WebkitLineClamp: isMobile ? 2 : 2,
-                WebkitBoxOrient: 'vertical',
-                overflow: 'hidden',
-              }}
-            >
-              {member.bio}
-            </p>
           </div>
 
-          {/* Member Quote Snippet (Hidden on mobile to keep card sleek) */}
-          {member.quote && !isMobile && (
-            <div
-              style={{
-                backgroundColor: 'rgba(229, 9, 20, 0.06)',
-                borderLeft: '2px solid var(--crimson-base)',
-                padding: '0.3rem 0.55rem',
-                borderRadius: '0 4px 4px 0',
-                margin: '0.2rem 0',
-              }}
-            >
-              <p
-                style={{
-                  color: '#e4e4e7',
-                  fontStyle: 'italic',
-                  fontSize: '0.72rem',
-                  lineHeight: 1.35,
-                  margin: 0,
-                  display: '-webkit-box',
-                  WebkitLineClamp: 1,
-                  WebkitBoxOrient: 'vertical',
-                  overflow: 'hidden',
-                }}
-              >
-                &ldquo;{member.quote}&rdquo;
-              </p>
-            </div>
-          )}
-
-          {/* Footer Action */}
+          {/* Footer Action: Expand Profile */}
           <div
             style={{
               paddingTop: '0.45rem',
@@ -321,7 +284,7 @@ function Architect3DCard({
             <span
               style={{
                 fontSize: '0.68rem',
-                color: 'var(--text-secondary)',
+                color: 'var(--text-muted)',
                 fontFamily: 'var(--font-display)',
                 letterSpacing: '0.08em',
               }}
@@ -329,21 +292,38 @@ function Architect3DCard({
               ARCHITECT {index + 1} / {total}
             </span>
 
-            <Link
-              href="/band"
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onExpand();
+              }}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.3rem',
+                gap: '0.35rem',
                 fontSize: '0.74rem',
                 color: '#ffffff',
+                backgroundColor: 'rgba(229, 9, 20, 0.12)',
+                border: '1px solid rgba(229, 9, 20, 0.4)',
+                padding: '0.2rem 0.55rem',
+                borderRadius: '4px',
                 fontFamily: 'var(--font-display)',
-                letterSpacing: '0.1em',
-                transition: 'color 0.2s ease',
+                letterSpacing: '0.08em',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = 'rgba(229, 9, 20, 0.25)';
+                e.currentTarget.style.borderColor = 'rgba(229, 9, 20, 0.7)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'rgba(229, 9, 20, 0.12)';
+                e.currentTarget.style.borderColor = 'rgba(229, 9, 20, 0.4)';
               }}
             >
-              FULL BIO <ArrowRight size={13} color="var(--crimson-base)" />
-            </Link>
+              EXPAND <Maximize2 size={12} color="var(--crimson-base)" />
+            </button>
           </div>
         </div>
       </div>
@@ -355,10 +335,21 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [modalIndex, setModalIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
 
   const activeMembers = (members && members.length > 0) ? members : BAND_MEMBERS;
   const totalMembers = Math.max(activeMembers.length, 1);
+
+  const isModalOpen = modalIndex !== null;
+  const modalMember = modalIndex !== null ? activeMembers[modalIndex] : null;
+
+  const handleOpenModal = (idx: number) => setModalIndex(idx);
+  const handleCloseModal = () => setModalIndex(null);
+  const handleModalPrev = () =>
+    setModalIndex((prev) => (prev !== null ? (prev - 1 + totalMembers) % totalMembers : 0));
+  const handleModalNext = () =>
+    setModalIndex((prev) => (prev !== null ? (prev + 1) % totalMembers : 0));
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -615,7 +606,7 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
           style={{
             position: 'relative',
             width: '100%',
-            height: isMobile ? '275px' : 'clamp(360px, 50vh, 420px)',
+            height: isMobile ? '325px' : 'clamp(405px, 55vh, 465px)',
             perspective: '1300px',
             perspectiveOrigin: 'center center',
             overflow: 'visible',
@@ -635,6 +626,7 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
               activeProgress={activeProgress}
               isActive={index === activeIndex}
               onSelect={() => scrollToMember(index)}
+              onExpand={() => handleOpenModal(index)}
               isMobile={isMobile}
             />
           ))}
@@ -762,6 +754,17 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
           </div>
         </div>
       </div>
+
+      {/* Interactive Band Member Full Detail Modal */}
+      <BandMemberModal
+        member={modalMember}
+        selectedIndex={modalIndex}
+        totalMembers={totalMembers}
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        onPrev={handleModalPrev}
+        onNext={handleModalNext}
+      />
     </section>
   );
 }
