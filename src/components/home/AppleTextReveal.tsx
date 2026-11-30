@@ -13,7 +13,7 @@ interface WordProps {
   isMobile?: boolean;
 }
 
-function Word({ word, range, progress, isAccent, isMobile }: WordProps) {
+function DesktopWord({ word, range, progress, isAccent }: Omit<WordProps, 'isMobile'>) {
   const opacity = useTransform(progress, range, [isAccent ? 0.95 : 0.75, 1]);
   const color = useTransform(progress, range, [
     isAccent ? "#ff757b" : "rgba(228, 228, 231, 0.82)",
@@ -23,7 +23,6 @@ function Word({ word, range, progress, isAccent, isMobile }: WordProps) {
     "0 0 0px transparent",
     isAccent ? "0 0 24px rgba(255, 51, 58, 0.85)" : "0 0 18px rgba(255, 255, 255, 0.55)",
   ]);
-
   const scale = useTransform(progress, range, [0.97, 1.03]);
 
   return (
@@ -31,18 +30,50 @@ function Word({ word, range, progress, isAccent, isMobile }: WordProps) {
       style={{
         opacity,
         color,
-        scale: isMobile ? 1 : scale,
-        textShadow: isMobile ? "none" : textShadow,
+        scale,
+        textShadow,
         display: "inline-block",
         marginRight: "0.28em",
-        willChange: "opacity, color",
-        transition: isMobile ? "none" : "text-shadow 0.2s ease",
+        transition: "text-shadow 0.2s ease",
       }}
     >
       {word}
     </motion.span>
   );
 }
+
+const Word = React.memo(function Word({ word, range, progress, isAccent, isMobile }: WordProps) {
+  const opacity = useTransform(progress, range, [isAccent ? 0.95 : 0.75, 1]);
+  const color = useTransform(progress, range, [
+    isAccent ? "#ff757b" : "rgba(228, 228, 231, 0.82)",
+    isAccent ? "#ff333a" : "#ffffff",
+  ]);
+
+  if (isMobile) {
+    return (
+      <motion.span
+        style={{
+          opacity,
+          color,
+          display: "inline-block",
+          marginRight: "0.28em",
+          willChange: "opacity, color",
+        }}
+      >
+        {word}
+      </motion.span>
+    );
+  }
+
+  return (
+    <DesktopWord
+      word={word}
+      range={range}
+      progress={progress}
+      isAccent={isAccent}
+    />
+  );
+});
 
 export default function AppleTextReveal() {
   const containerRef = useRef<HTMLDivElement>(null);

@@ -37,7 +37,7 @@ interface CardProps {
   isMobile?: boolean;
 }
 
-function Architect3DCard({
+const Architect3DCard = React.memo(function Architect3DCard({
   member,
   index,
   total,
@@ -76,7 +76,7 @@ function Architect3DCard({
 
   const opacity = useTransform(activeProgress, (val: number) => {
     const diff = Math.abs(index - val);
-    if (diff > 2.8) return 0;
+    if (diff > (isMobile ? 1.8 : 2.8)) return 0;
     return Math.max(0.85, 1 - diff * 0.08);
   });
 
@@ -334,7 +334,7 @@ function Architect3DCard({
       </div>
     </motion.div>
   );
-}
+});
 
 export default function AppleHorizontalReel({ members }: AppleHorizontalReelProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -478,26 +478,45 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
           />
 
           {/* Colossal Watermark of Active Member's Name */}
-          <motion.div
-            key={currentMember?.name || activeIndex}
-            initial={{ opacity: 0, scale: 0.95, y: 15 }}
-            animate={{ opacity: 0.07, scale: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-            className="font-display"
-            style={{
-              fontSize: 'clamp(4rem, 13vw, 11rem)',
-              color: '#ffffff',
-              lineHeight: 0.9,
-              textAlign: 'center',
-              userSelect: 'none',
-              letterSpacing: '0.04em',
-              whiteSpace: 'nowrap',
-              position: 'absolute',
-            }}
-          >
-            {currentMember?.name?.toUpperCase()}
-          </motion.div>
+          {!isMobile ? (
+            <motion.div
+              key={currentMember?.name || activeIndex}
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 0.07, scale: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+              className="font-display"
+              style={{
+                fontSize: 'clamp(4rem, 13vw, 11rem)',
+                color: '#ffffff',
+                lineHeight: 0.9,
+                textAlign: 'center',
+                userSelect: 'none',
+                letterSpacing: '0.04em',
+                whiteSpace: 'nowrap',
+                position: 'absolute',
+              }}
+            >
+              {currentMember?.name?.toUpperCase()}
+            </motion.div>
+          ) : (
+            <div
+              className="font-display"
+              style={{
+                fontSize: 'clamp(3rem, 12vw, 5rem)',
+                color: 'rgba(255, 255, 255, 0.05)',
+                lineHeight: 0.9,
+                textAlign: 'center',
+                userSelect: 'none',
+                letterSpacing: '0.04em',
+                whiteSpace: 'nowrap',
+                position: 'absolute',
+                pointerEvents: 'none',
+              }}
+            >
+              {currentMember?.name?.toUpperCase()}
+            </div>
+          )}
         </div>
 
         {/* Section Header */}
