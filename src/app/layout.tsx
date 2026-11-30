@@ -159,8 +159,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const isConnected = await isDatabaseConnected();
-  const gaId = process.env.NEXT_PUBLIC_GA_ID || 'GTM-5CS63SZ5';
-  const isGtm = gaId.startsWith('GTM-');
+  const gaId = process.env.NEXT_PUBLIC_GA_ID || 'G-LYKD3YPWVW';
 
   return (
     <html lang="en">
@@ -169,28 +168,21 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {gaId && (
-          <>
-            <Script
-              src={
-                isGtm
-                  ? `https://www.googletagmanager.com/gtm.js?id=${gaId}`
-                  : `https://www.googletagmanager.com/gtag/js?id=${gaId}`
-              }
-              strategy="afterInteractive"
-            />
-            <Script id="google-tag" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaId}', {
-                  page_path: window.location.pathname,
-                });
-              `}
-            </Script>
-          </>
-        )}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${gaId}', {
+              page_path: window.location.pathname,
+            });
+            gtag('config', 'GTM-5CS63SZ5');
+          `}
+        </Script>
       </head>
       <body className={`${bebasNeue.variable} ${syne.variable} ${plusJakartaSans.variable}`} style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         {isConnected ? (
