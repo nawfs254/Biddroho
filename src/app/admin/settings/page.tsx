@@ -11,7 +11,7 @@ export default function AdminSettingsPage() {
 
   const [settings, setSettings] = useState<any>({
     bandName: 'BIDDROHO',
-    tagline: 'Heavy Rock & Raw Rebellion from Dhaka',
+    tagline: 'Rock Band • Raw Rebellion from Dhaka',
     contactEmail: 'contact@biddroho.com',
     bookingEmail: 'booking@biddroho.com',
     pressEmail: 'press@biddroho.com',

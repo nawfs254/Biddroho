@@ -74,7 +74,7 @@ export default function AppleTextReveal() {
   const stats = [
     { icon: Flame, label: "ESTABLISHED", val: "2011" },
     { icon: Radio, label: "ORIGINAL ANTHEMS", val: "STUDIO & LIVE" },
-    { icon: Volume2, label: "SIGNATURE SOUND", val: "HEAVY ROCK" },
+    { icon: Volume2, label: "GENRE", val: "ROCK BAND" },
     { icon: Shield, label: "ETHOS", val: "PURE REBELLION" },
   ];
 

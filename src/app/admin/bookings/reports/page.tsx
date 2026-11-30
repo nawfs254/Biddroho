@@ -628,7 +628,7 @@ export default function ShowEarningsReportPage() {
                 marginTop: '4px'
               }}
             >
-              Heavy Rock Band • Commercial Operations & CRM Desk
+              Rock Band • Commercial Operations & CRM Desk
             </div>
             <div style={{ fontSize: '11px', color: '#6b7280', marginTop: '4px', lineHeight: '1.4' }}>
               Dhaka, Bangladesh • Official Website: biddroho.com<br />
@@ -928,7 +928,7 @@ export default function ShowEarningsReportPage() {
               [ OFFICIAL BAND SEAL ]
             </div>
             <div style={{ fontSize: '9px', color: '#64748b', marginTop: '4px', lineHeight: '1.4' }}>
-              BIDDROHO Heavy Rock Band<br />Certified Booking & Revenue Ledger
+              BIDDROHO Rock Band<br />Certified Booking & Revenue Ledger
             </div>
           </div>
         </div>

@@ -43,7 +43,7 @@ export const BAND_MEMBERS = [
     bio: "Driving the rhythm engine and heavy chord textures. Delivers tight syncopated riffs and atmospheric acoustic layering in BIDDROHO's signature guitar wall.",
     joinedYear: 2013,
     gear: ["ESP E-II Eclipse", "Peavey 6505+"],
-    quote: "Rhythm is the bone and muscle of heavy rock."
+    quote: "Rhythm is the bone and muscle of authentic rock."
   },
   {
     id: "mahir",
@@ -315,7 +315,7 @@ export const DEMO_NEWS = [
     tags: ["Studio", "Guitars", "Demo"],
     content: [
       "Sample studio log demonstrating rich editorial formatting pulled from the database.",
-      "The audio gear and progressive arrangements reflect the band's authentic heavy rock ethos."
+      "The audio gear and progressive arrangements reflect the band's authentic rock ethos."
     ]
   }
 ];

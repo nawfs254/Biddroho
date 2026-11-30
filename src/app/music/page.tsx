@@ -12,7 +12,7 @@ export const revalidate = 0;
 export const metadata: Metadata = {
   title: "Music & Discography",
   description:
-    "Explore the complete discography of BIDDROHO. Full albums, conceptual EPs, and singles spanning 15 years of heavy alternative rock.",
+    "Explore the complete discography of BIDDROHO. Full albums, conceptual EPs, and singles spanning 15 years of rock — fusing alternative, progressive, hard rock, and psychedelic soundscapes.",
 };
 
 export default async function MusicPage() {

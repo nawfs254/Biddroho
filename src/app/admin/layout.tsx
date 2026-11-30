@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'BIDDROHO CMS & CRM Portal',
-  description: 'Administration and operations portal for heavy rock band BIDDROHO.',
+  description: 'Administration and operations portal for rock band BIDDROHO.',
   robots: { index: false, follow: false },
   icons: {
     icon: '/assets/logo.png',

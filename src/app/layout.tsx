@@ -30,18 +30,21 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.biddroho.com'),
   title: {
-    default: 'BIDDROHO | Best Emerging Heavy Rock Band of Bangladesh',
+    default: 'BIDDROHO | Best Emerging Rock Band of Bangladesh',
     template: '%s | BIDDROHO Official'
   },
-  description: 'BIDDROHO is one of the premier heavy rock bands of Bangladesh. Founded in Dhaka in 2011, crafting anthemic Bengali rock, blistering riffs, and raw street rebellion. Stream official discography, concert tour dates, and booking.',
+  description: 'BIDDROHO is one of the premier rock bands of Bangladesh. Founded in Dhaka in 2011, crafting anthemic Bengali rock spanning alternative, progressive, hard rock, and psychedelic soundscapes. Stream official discography, concert tour dates, and booking.',
   keywords: [
     'best bands of bangladesh',
     'emerging bands of bangladesh',
     'top rock bands in bangladesh',
     'bangladeshi rock band',
-    'heavy rock bangladesh',
+    'rock band bangladesh',
+    'alternative rock bangladesh',
+    'progressive rock bangladesh',
+    'hard rock bangladesh',
+    'psychedelic rock bangladesh',
     'bengali rock music',
-    'bangla metal bands',
     'rock band dhaka',
     'BIDDROHO',
     'Biddroho Band',
@@ -65,8 +68,8 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://www.biddroho.com',
     siteName: 'BIDDROHO Official',
-    title: 'BIDDROHO | Best Emerging Heavy Rock Band of Bangladesh',
-    description: 'Unapologetic energy. Heavy guitars. Raw street rebellion. The official digital sanctuary of BIDDROHO — forged in Dhaka since 2011.',
+    title: 'BIDDROHO | Best Emerging Rock Band of Bangladesh',
+    description: 'Unapologetic energy. Rock guitars. Raw rebellion. The official digital sanctuary of rock band BIDDROHO — forged in Dhaka since 2011.',
     images: [
       {
         url: '/assets/hero_live.jpg',
@@ -78,8 +81,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BIDDROHO | Emerging Heavy Rock Band of Bangladesh',
-    description: 'Official digital home of heavy rock band BIDDROHO.',
+    title: 'BIDDROHO | Emerging Rock Band of Bangladesh',
+    description: 'Official digital home of rock band BIDDROHO.',
     images: ['/assets/hero_live.jpg']
   },
   robots: {
@@ -122,7 +125,7 @@ const jsonLd = {
   logo: 'https://www.biddroho.com/assets/logo.png',
   image: 'https://www.biddroho.com/assets/hero_live.jpg',
   description:
-    'One of the premier emerging heavy rock bands of Bangladesh. Founded in Dhaka in 2011, BIDDROHO creates raw, unapologetic Bengali heavy rock and metal with blistering guitar riffs and powerful stage performances.',
+    'One of the premier emerging rock bands of Bangladesh. Founded in Dhaka in 2011, BIDDROHO creates raw, unapologetic Bengali rock spanning alternative, progressive, hard rock, and psychedelic dimensions with blistering guitar riffs and powerful stage performances.',
   foundingDate: '2011',
   foundingLocation: {
     '@type': 'City',
@@ -130,11 +133,13 @@ const jsonLd = {
     addressCountry: 'Bangladesh',
   },
   genre: [
-    'Heavy Rock',
+    'Rock',
+    'Alternative Rock',
+    'Progressive Rock',
+    'Hard Rock',
+    'Psychedelic Rock',
     'Bangladeshi Rock',
     'Bengali Rock',
-    'Alternative Metal',
-    'Hard Rock',
   ],
   sameAs: [
     'https://www.facebook.com/biddroho',
