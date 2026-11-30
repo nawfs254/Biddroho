@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Bebas_Neue, Plus_Jakarta_Sans, Syne } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
@@ -158,6 +159,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const isConnected = await isDatabaseConnected();
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
     <html lang="en">
@@ -166,6 +168,24 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${gaId}', {
+                  page_path: window.location.pathname,
+                });
+              `}
+            </Script>
+          </>
+        )}
       </head>
       <body className={`${bebasNeue.variable} ${syne.variable} ${plusJakartaSans.variable}`} style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         {isConnected ? (
