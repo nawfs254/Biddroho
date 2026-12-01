@@ -86,7 +86,7 @@ export default function AppleHeroScroller({
       ref={containerRef}
       style={{
         position: "relative",
-        height: hasRelease ? (isMobile ? "165vh" : "240vh") : "calc(100vh - 10px)",
+        height: hasRelease ? (isMobile ? "225vh" : "245vh") : "calc(100vh - 10px)",
         backgroundColor: "#050506",
         marginTop: "-80px",
         touchAction: "pan-y",
@@ -236,7 +236,7 @@ export default function AppleHeroScroller({
             <h1
               className="font-display"
               style={{
-                fontSize: "clamp(4.2rem, 15vw, 11rem)",
+                fontSize: "clamp(3.2rem, 13.5vw, 11rem)",
                 lineHeight: 0.88,
                 letterSpacing: "0.04em",
                 color: "#ffffff",
@@ -439,7 +439,7 @@ export default function AppleHeroScroller({
                         ? "0 10px 25px rgba(0,0,0,0.8)"
                         : "0 15px 35px rgba(0,0,0,0.85), 0 0 35px rgba(229, 9, 20, 0.45), inset 0 0 20px rgba(0,0,0,0.9)",
                       x: vinylX,
-                      rotate: isMobile ? 0 : vinylRotate,
+                      rotate: vinylRotate,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -448,18 +448,16 @@ export default function AppleHeroScroller({
                     }}
                   >
                     {/* Vinyl Conic Specular Highlight that rotates */}
-                    {!isMobile && (
-                      <div
-                        style={{
-                          position: "absolute",
-                          inset: 0,
-                          borderRadius: "50%",
-                          background:
-                            "conic-gradient(from 0deg, rgba(255,255,255,0.14) 0deg, transparent 40deg, rgba(255,255,255,0.08) 180deg, transparent 220deg, rgba(255,255,255,0.14) 360deg)",
-                          pointerEvents: "none",
-                        }}
-                      />
-                    )}
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        borderRadius: "50%",
+                        background:
+                          "conic-gradient(from 0deg, rgba(255,255,255,0.14) 0deg, transparent 40deg, rgba(255,255,255,0.08) 180deg, transparent 220deg, rgba(255,255,255,0.14) 360deg)",
+                        pointerEvents: "none",
+                      }}
+                    />
 
                     {/* Vinyl Grooves */}
                     <div

@@ -32,8 +32,8 @@ interface CardProps {
   total: number;
   activeProgress: any;
   isActive: boolean;
-  onSelect: () => void;
-  onExpand: () => void;
+  onSelectIndex: (idx: number) => void;
+  onExpandIndex: (idx: number) => void;
   isMobile?: boolean;
 }
 
@@ -43,12 +43,12 @@ const Architect3DCard = React.memo(function Architect3DCard({
   total,
   activeProgress,
   isActive,
-  onSelect,
-  onExpand,
+  onSelectIndex,
+  onExpandIndex,
   isMobile,
 }: CardProps) {
   // Smooth continuous 3D transforms based on distance from center
-  const spacing = isMobile ? 190 : 310;
+  const spacing = isMobile ? 195 : 310;
   const x = useTransform(activeProgress, (val: number) => {
     const diff = index - val;
     // Curved amphitheater horizontal layout
@@ -56,28 +56,28 @@ const Architect3DCard = React.memo(function Architect3DCard({
   });
 
   const rotateY = useTransform(activeProgress, (val: number) => {
-    if (isMobile) return 0;
     const diff = index - val;
-    // Curved facing toward center viewer
-    return Math.max(-48, Math.min(48, -diff * 30));
+    // Curved facing toward center viewer (lightweight tilt on mobile, deeper on desktop)
+    const maxAngle = isMobile ? 30 : 48;
+    const factor = isMobile ? 22 : 30;
+    return Math.max(-maxAngle, Math.min(maxAngle, -diff * factor));
   });
 
   const z = useTransform(activeProgress, (val: number) => {
-    if (isMobile) return 0;
     const diff = Math.abs(index - val);
     // Center card steps forward into the spotlight; side cards recede
-    return -diff * 140;
+    return -diff * (isMobile ? 55 : 140);
   });
 
   const scale = useTransform(activeProgress, (val: number) => {
     const diff = Math.abs(index - val);
-    return Math.max(0.72, 1.08 - diff * 0.16);
+    return Math.max(0.74, (isMobile ? 1.04 : 1.08) - diff * 0.16);
   });
 
   const opacity = useTransform(activeProgress, (val: number) => {
     const diff = Math.abs(index - val);
-    if (diff > (isMobile ? 1.8 : 2.8)) return 0;
-    return Math.max(0.85, 1 - diff * 0.08);
+    if (diff > (isMobile ? 2.1 : 2.8)) return 0;
+    return Math.max(0.72, 1 - diff * 0.12);
   });
 
   const zIndex = useTransform(activeProgress, (val: number) => {
@@ -87,11 +87,13 @@ const Architect3DCard = React.memo(function Architect3DCard({
 
   return (
     <motion.div
-      onClick={isActive ? onExpand : onSelect}
+      onClick={() => (isActive ? onExpandIndex(index) : onSelectIndex(index))}
       style={{
         position: 'absolute',
         top: '50%',
-        left: '50%',
+        left: 0,
+        right: 0,
+        marginInline: 'auto',
         x,
         y: '-50%',
         z,
@@ -99,9 +101,9 @@ const Architect3DCard = React.memo(function Architect3DCard({
         scale,
         opacity,
         zIndex,
-        width: isMobile ? '225px' : 'clamp(260px, 20vw, 310px)',
-        height: isMobile ? '310px' : 'clamp(385px, 52vh, 440px)',
-        transformStyle: isMobile ? 'flat' : 'preserve-3d',
+        width: isMobile ? '220px' : 'clamp(260px, 20vw, 310px)',
+        height: isMobile ? '305px' : 'clamp(385px, 52vh, 440px)',
+        transformStyle: 'preserve-3d',
         willChange: 'transform, opacity',
         cursor: 'pointer',
       }}
@@ -123,10 +125,11 @@ const Architect3DCard = React.memo(function Architect3DCard({
           border: isActive
             ? '1.5px solid rgba(229, 9, 20, 0.65)'
             : '1px solid rgba(255, 255, 255, 0.1)',
-          boxShadow: isActive
-            ? '0 25px 60px rgba(0, 0, 0, 0.9), 0 0 45px rgba(229, 9, 20, 0.3)'
-            : '0 15px 35px rgba(0, 0, 0, 0.65)',
-          transition: 'border 0.3s ease, box-shadow 0.3s ease, background 0.3s ease',
+          boxShadow: isMobile
+            ? (isActive ? '0 16px 36px rgba(0, 0, 0, 0.85)' : '0 8px 20px rgba(0, 0, 0, 0.5)')
+            : (isActive
+              ? '0 25px 60px rgba(0, 0, 0, 0.9), 0 0 45px rgba(229, 9, 20, 0.3)'
+              : '0 15px 35px rgba(0, 0, 0, 0.65)'),
           position: 'relative',
         }}
       >
@@ -160,12 +163,11 @@ const Architect3DCard = React.memo(function Architect3DCard({
             alt={member.name}
             fill
             sizes="(max-width: 768px) 240px, 340px"
-            priority={index <= 2}
+            priority
+            loading="eager"
             style={{
               objectFit: 'cover',
               objectPosition: 'center top',
-              filter: isActive ? 'brightness(1.05) contrast(1.05)' : 'brightness(0.75) contrast(1)',
-              transition: 'filter 0.4s ease',
             }}
           />
 
@@ -190,7 +192,6 @@ const Architect3DCard = React.memo(function Architect3DCard({
               lineHeight: 1,
               color: isActive ? 'rgba(229, 9, 20, 0.45)' : 'rgba(255, 255, 255, 0.12)',
               pointerEvents: 'none',
-              transition: 'color 0.3s ease',
             }}
           >
             0{index + 1}
@@ -202,8 +203,7 @@ const Architect3DCard = React.memo(function Architect3DCard({
               position: 'absolute',
               bottom: '0.65rem',
               left: '0.85rem',
-              background: 'rgba(5, 5, 6, 0.85)',
-              backdropFilter: 'blur(8px)',
+              background: 'rgba(8, 8, 12, 0.92)',
               border: isActive ? '1px solid var(--border-red)' : '1px solid var(--border-subtle)',
               padding: '0.2rem 0.6rem',
               fontFamily: 'var(--font-display)',
@@ -301,7 +301,7 @@ const Architect3DCard = React.memo(function Architect3DCard({
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                onExpand();
+                onExpandIndex(index);
               }}
               style={{
                 display: 'inline-flex',
@@ -341,7 +341,7 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const [modalIndex, setModalIndex] = useState<number | null>(null);
-  const touchStartX = useRef<number | null>(null);
+  const touchStartPos = useRef<{ x: number; y: number } | null>(null);
 
   const activeMembers = (members && members.length > 0) ? members : BAND_MEMBERS;
   const totalMembers = Math.max(activeMembers.length, 1);
@@ -349,7 +349,7 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
   const isModalOpen = modalIndex !== null;
   const modalMember = modalIndex !== null ? activeMembers[modalIndex] : null;
 
-  const handleOpenModal = (idx: number) => setModalIndex(idx);
+  const handleOpenModal = React.useCallback((idx: number) => setModalIndex(idx), []);
   const handleCloseModal = () => setModalIndex(null);
   const handleModalPrev = () =>
     setModalIndex((prev) => (prev !== null ? (prev - 1 + totalMembers) % totalMembers : 0));
@@ -377,21 +377,19 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
   // Track discrete active member index for background effects & navigation pills
   useMotionValueEvent(activeProgress, 'change', (latest) => {
     const rounded = Math.min(Math.max(Math.round(latest), 0), totalMembers - 1);
-    if (rounded !== activeIndex) {
-      setActiveIndex(rounded);
-    }
+    setActiveIndex((prev) => (prev !== rounded ? rounded : prev));
   });
 
   // Jump to specific member on click
-  const scrollToMember = (targetIndex: number) => {
+  const scrollToMember = React.useCallback((targetIndex: number) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const docTop = window.scrollY + rect.top;
-    const totalScrollable = containerRef.current.offsetHeight - window.innerHeight;
+    const totalScrollable = containerRef.current.offsetHeight - window.innerHeight + 80;
     const fraction = 0.02 + (targetIndex / Math.max(totalMembers - 1, 1)) * 0.96;
-    const targetY = docTop + fraction * totalScrollable;
+    const targetY = docTop - 80 + fraction * totalScrollable;
     window.scrollTo({ top: targetY, behavior: 'smooth' });
-  };
+  }, [totalMembers]);
 
   const handleNext = () => {
     if (activeIndex < totalMembers - 1) {
@@ -406,18 +404,22 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+    touchStartPos.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+    };
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    if (deltaX < -35) {
-      handleNext();
-    } else if (deltaX > 35) {
-      handlePrev();
+    if (touchStartPos.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartPos.current.x;
+    const deltaY = e.changedTouches[0].clientY - touchStartPos.current.y;
+    // Only trigger horizontal step if user explicitly swiped horizontally (not vertical scroll)
+    if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+      if (deltaX < 0) handleNext();
+      else handlePrev();
     }
-    touchStartX.current = null;
+    touchStartPos.current = null;
   };
 
   const currentMember = activeMembers[activeIndex] || activeMembers[0];
@@ -427,7 +429,7 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
       ref={containerRef}
       style={{
         position: 'relative',
-        height: isMobile ? '190vh' : '320vh',
+        height: isMobile ? '285vh' : '320vh',
         backgroundColor: '#060608',
         borderTop: '1px solid var(--border-subtle)',
         borderBottom: '1px solid var(--border-subtle)',
@@ -445,7 +447,7 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: isMobile ? '0.6rem 0 0.6rem' : '1.25rem 0 1.25rem',
+          padding: isMobile ? '0.6rem 0 2.5rem' : '1.25rem 0 1.25rem',
           touchAction: 'pan-y',
         }}
       >
@@ -631,7 +633,7 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
             position: 'relative',
             width: '100%',
             height: isMobile ? '325px' : 'clamp(405px, 55vh, 465px)',
-            perspective: isMobile ? 'none' : '1300px',
+            perspective: isMobile ? '1100px' : '1300px',
             perspectiveOrigin: 'center center',
             overflow: 'visible',
             zIndex: 5,
@@ -649,8 +651,8 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
               total={totalMembers}
               activeProgress={activeProgress}
               isActive={index === activeIndex}
-              onSelect={() => scrollToMember(index)}
-              onExpand={() => handleOpenModal(index)}
+              onSelectIndex={scrollToMember}
+              onExpandIndex={handleOpenModal}
               isMobile={isMobile}
             />
           ))}
@@ -722,12 +724,13 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                gap: '0.75rem',
                 width: '100%',
                 maxWidth: '340px',
                 padding: '0 0.5rem',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', minWidth: 0 }}>
                 <span
                   className="font-display"
                   style={{
@@ -738,15 +741,16 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
                     padding: '0.15rem 0.45rem',
                     borderRadius: '4px',
                     border: '1px solid rgba(229, 9, 20, 0.3)',
+                    flexShrink: 0,
                   }}
                 >
                   0{activeIndex + 1} / 0{totalMembers}
                 </span>
-                <span style={{ color: '#ffffff', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.04em' }}>
+                <span style={{ color: '#ffffff', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.04em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {currentMember?.name}
                 </span>
               </div>
-              <span style={{ color: 'var(--text-muted)', fontSize: '0.65rem', letterSpacing: '0.08em' }}>
+              <span style={{ color: 'var(--text-muted)', fontSize: '0.65rem', letterSpacing: '0.08em', flexShrink: 0 }}>
                 SWIPE ⇄
               </span>
             </div>
@@ -767,12 +771,12 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
             <motion.div
               style={{
                 position: 'absolute',
-                top: 0,
-                bottom: 0,
-                left: 0,
-                width: useTransform(scrollYProgress, [0.05, 0.95], ['0%', '100%']),
+                inset: 0,
+                transformOrigin: 'left center',
+                scaleX: useTransform(scrollYProgress, [0.05, 0.95], [0, 1]),
                 backgroundColor: 'var(--crimson-base)',
                 boxShadow: '0 0 8px var(--crimson-base)',
+                willChange: 'transform',
               }}
             />
           </div>

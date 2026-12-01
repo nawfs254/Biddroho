@@ -6,15 +6,15 @@ import { useEffect, useRef } from 'react';
 interface ScrollOptions {
   startOffset?: number; // Pixels from top of viewport (e.g. 0 or 80 for sticky headers)
   mode?: 'sticky' | 'reveal';
-  smooth?: boolean; // Default true: applies 120Hz spring physics to eliminate touch jitter
+  smooth?: boolean; // Default true: applies crisp 120Hz spring smoothing to bridge touch jitter
 }
 
 /**
  * Ultra-performance, zero-reflow, hardware-interpolated scroll progress tracker.
  *
- * 1. Geometry is cached on mount & resize: NEVER calls getBoundingClientRect() during scroll!
- * 2. Reads window.scrollY directly: zero layout thrashing, 0ms main thread stall.
- * 3. Spring physics (useSpring): eliminates touch-event stepping and guarantees butter-smooth 60-120fps.
+ * 1. Geometry is cached via ResizeObserver + mount/resize: NEVER calls getBoundingClientRect() during scroll!
+ * 2. Reads window.scrollY directly: zero layout thrashing, 0ms main-thread stall.
+ * 3. Uses a crisp, low-mass spring to bridge mobile touch-event quantization into 60-120fps motion.
  */
 export function useLiveContainerScroll(
   containerRef: React.RefObject<HTMLElement | null>,
@@ -26,11 +26,11 @@ export function useLiveContainerScroll(
   const mode = options.mode ?? 'sticky';
   const shouldSmooth = options.smooth ?? true;
 
-  // Spring physics interpolation converts choppy touch scroll ticks into buttery fluid 120fps motion
+  // Tight, responsive spring: bridges touch-sampling gaps smoothly without rubbery lag
   const smoothProgress = useSpring(rawProgress, {
-    stiffness: 280,
-    damping: 32,
-    mass: 0.15,
+    stiffness: 420,
+    damping: 38,
+    mass: 0.1,
     restDelta: 0.0005,
   });
 
@@ -38,12 +38,43 @@ export function useLiveContainerScroll(
     top: 0,
     height: 0,
     windowH: 800,
+    initialized: false,
   });
 
   useEffect(() => {
     let lastVal = -1;
     let isScheduled = false;
     let rafId: number | null = null;
+
+    const computeVal = () => {
+      const { top, height, windowH } = geoRef.current;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const rectTop = top - scrollY;
+
+      if (mode === 'reveal') {
+        const startY = windowH * 0.88;
+        const endY = -windowH * 0.08;
+        const totalDistance = Math.max(startY - endY, 1);
+        const currentDistance = startY - rectTop;
+        return Math.min(Math.max(currentDistance / totalDistance, 0), 1);
+      }
+
+      const total = height - windowH + startOff;
+      if (total > 0) {
+        const current = -(rectTop - startOff);
+        return Math.min(Math.max(current / total, 0), 1);
+      }
+      return 0;
+    };
+
+    const measure = () => {
+      isScheduled = false;
+      const val = computeVal();
+      if (Math.abs(val - lastVal) > 0.0005) {
+        lastVal = val;
+        rawProgress.set(val);
+      }
+    };
 
     const updateGeometry = () => {
       const el = containerRef.current;
@@ -54,34 +85,13 @@ export function useLiveContainerScroll(
         top: rect.top + scrollY,
         height: el.offsetHeight,
         windowH: window.innerHeight || document.documentElement.clientHeight || 800,
+        initialized: true,
       };
-      measure();
-    };
-
-    const measure = () => {
-      isScheduled = false;
-      const { top, height, windowH } = geoRef.current;
-      const scrollY = window.scrollY || window.pageYOffset || 0;
-      const rectTop = top - scrollY;
-
-      let val = 0;
-      if (mode === 'reveal') {
-        const startY = windowH * 0.88;
-        const endY = -windowH * 0.08;
-        const totalDistance = Math.max(startY - endY, 1);
-        const currentDistance = startY - rectTop;
-        val = Math.min(Math.max(currentDistance / totalDistance, 0), 1);
-      } else {
-        const total = height - windowH + startOff;
-        if (total > 0) {
-          const current = -(rectTop - startOff);
-          val = Math.min(Math.max(current / total, 0), 1);
-        }
-      }
-
-      if (Math.abs(val - lastVal) > 0.0005) {
-        lastVal = val;
-        rawProgress.set(val);
+      const val = computeVal();
+      lastVal = val;
+      rawProgress.set(val);
+      if (!geoRef.current.initialized || scrollY === 0) {
+        smoothProgress.jump(val);
       }
     };
 
@@ -92,28 +102,43 @@ export function useLiveContainerScroll(
       }
     };
 
-    // Calculate initial geometry and start measuring
+    // Initial geometry calculation
     updateGeometry();
+    // Sync spring immediately on initial mount so y=0 starts at exact progress
+    smoothProgress.jump(rawProgress.get());
 
-    // Event listeners
+    // Watch container & document body for any hydration/mobile height shifts
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => {
+        updateGeometry();
+      });
+      if (containerRef.current) ro.observe(containerRef.current);
+      if (document.body) ro.observe(document.body);
+    }
+
     window.addEventListener('scroll', scheduleMeasure, { passive: true });
     window.addEventListener('touchmove', scheduleMeasure, { passive: true });
     window.addEventListener('resize', updateGeometry, { passive: true });
     window.addEventListener('orientationchange', updateGeometry, { passive: true });
 
-    // In case fonts/images shift page layout slightly after load
-    const timer = setTimeout(updateGeometry, 500);
+    const lenis = typeof window !== 'undefined' ? (window as any).__lenis : null;
+    if (lenis && typeof lenis.on === 'function') {
+      lenis.on('scroll', scheduleMeasure);
+    }
 
     return () => {
-      clearTimeout(timer);
       if (rafId !== null) cancelAnimationFrame(rafId);
+      if (ro) ro.disconnect();
       window.removeEventListener('scroll', scheduleMeasure);
       window.removeEventListener('touchmove', scheduleMeasure);
       window.removeEventListener('resize', updateGeometry);
       window.removeEventListener('orientationchange', updateGeometry);
+      if (lenis && typeof lenis.off === 'function') {
+        lenis.off('scroll', scheduleMeasure);
+      }
     };
-  }, [containerRef, startOff, mode, rawProgress]);
+  }, [containerRef, startOff, mode, rawProgress, smoothProgress]);
 
   return shouldSmooth ? smoothProgress : rawProgress;
 }
-

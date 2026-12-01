@@ -73,16 +73,15 @@ export default function Navbar() {
           left: 0,
           width: "100%",
           zIndex: 10000,
-          transition: "background-color 0.3s ease, border-color 0.3s ease, padding 0.3s ease",
+          transition: "background-color 0.25s ease, border-color 0.25s ease",
           backgroundColor:
             scrolled || mobileMenuOpen ? "rgba(5, 5, 6, 0.96)" : "transparent",
-          backdropFilter: scrolled || mobileMenuOpen ? "blur(16px)" : "none",
-          WebkitBackdropFilter: scrolled || mobileMenuOpen ? "blur(16px)" : "none",
           borderBottom:
             scrolled || mobileMenuOpen
               ? "1px solid rgba(255, 255, 255, 0.08)"
               : "1px solid transparent",
-          padding: scrolled ? "0.65rem 0" : "1.1rem 0",
+          padding: "0.75rem 0",
+          willChange: "background-color",
         }}
       >
         <div

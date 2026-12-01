@@ -43,21 +43,17 @@ function DesktopWord({ word, range, progress, isAccent }: Omit<WordProps, 'isMob
 }
 
 const Word = React.memo(function Word({ word, range, progress, isAccent, isMobile }: WordProps) {
-  const opacity = useTransform(progress, range, [isAccent ? 0.95 : 0.75, 1]);
-  const color = useTransform(progress, range, [
-    isAccent ? "#ff757b" : "rgba(228, 228, 231, 0.82)",
-    isAccent ? "#ff333a" : "#ffffff",
-  ]);
+  const opacity = useTransform(progress, range, [isAccent ? 0.35 : 0.25, 1]);
 
   if (isMobile) {
     return (
       <motion.span
         style={{
           opacity,
-          color,
+          color: isAccent ? "#ff333a" : "#ffffff",
           display: "inline-block",
           marginRight: "0.28em",
-          willChange: "opacity, color",
+          willChange: "opacity",
         }}
       >
         {word}
@@ -206,8 +202,8 @@ export default function AppleTextReveal() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-            gap: "1.25rem",
+            gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(auto-fit, minmax(200px, 1fr))",
+            gap: isMobile ? "0.85rem" : "1.25rem",
             maxWidth: "950px",
             margin: "0 auto",
           }}
@@ -217,23 +213,23 @@ export default function AppleTextReveal() {
             return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, duration: 0.5 }}
-                whileHover={{ y: -4, borderColor: "rgba(229, 9, 20, 0.4)" }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: idx * 0.06, duration: 0.4 }}
+                whileHover={isMobile ? undefined : { y: -4, borderColor: "rgba(229, 9, 20, 0.4)" }}
                 style={{
                   background: isMobile ? "#0f0f14" : "rgba(15, 15, 20, 0.6)",
                   backdropFilter: isMobile ? "none" : "blur(12px)",
                   WebkitBackdropFilter: isMobile ? "none" : "blur(12px)",
                   border: "1px solid rgba(255, 255, 255, 0.08)",
                   borderRadius: "16px",
-                  padding: "1.5rem 1.25rem",
+                  padding: isMobile ? "1.1rem 0.75rem" : "1.5rem 1.25rem",
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  gap: "0.6rem",
-                  transition: "border-color 0.2s ease, transform 0.2s ease",
+                  gap: "0.5rem",
+                  willChange: "transform, opacity",
                 }}
               >
                 <div
