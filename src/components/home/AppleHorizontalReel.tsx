@@ -64,9 +64,10 @@ const Architect3DCard = React.memo(function Architect3DCard({
   });
 
   const z = useTransform(activeProgress, (val: number) => {
+    if (isMobile) return 0;
     const diff = Math.abs(index - val);
     // Center card steps forward into the spotlight; side cards recede
-    return -diff * (isMobile ? 55 : 140);
+    return -diff * 140;
   });
 
   const scale = useTransform(activeProgress, (val: number) => {
@@ -103,7 +104,7 @@ const Architect3DCard = React.memo(function Architect3DCard({
         zIndex,
         width: isMobile ? '220px' : 'clamp(260px, 20vw, 310px)',
         height: isMobile ? '305px' : 'clamp(385px, 52vh, 440px)',
-        transformStyle: 'preserve-3d',
+        transformStyle: isMobile ? 'flat' : 'preserve-3d',
         willChange: 'transform, opacity',
         cursor: 'pointer',
       }}
@@ -438,10 +439,10 @@ export default function AppleHorizontalReel({ members }: AppleHorizontalReelProp
     >
       {/* Sticky Fullscreen 3D Stage Viewport */}
       <div
+        className="sticky-dvh-reel"
         style={{
           position: 'sticky',
           top: '80px',
-          height: 'calc(100vh - 80px)',
           width: '100%',
           overflow: 'hidden',
           display: 'flex',

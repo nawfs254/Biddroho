@@ -62,24 +62,24 @@ export default function AppleHeroScroller({
   });
 
   // Hero transformations (only morph if an album exists to reveal)
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.32], [1, 0]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.40], [1, 0.88]);
-  const heroY = useTransform(scrollYProgress, [0, 0.35], [0, -60]);
-  const heroRadius = useTransform(scrollYProgress, [0, 0.32], [0, 28]);
-  const heroDarken = useTransform(scrollYProgress, [0, 0.32], [0, 0.85]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.36], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.44], [1, 0.86]);
+  const heroY = useTransform(scrollYProgress, [0, 0.40], [0, -60]);
+  const heroRadius = useTransform(scrollYProgress, [0, 0.36], [0, 28]);
+  const heroDarken = useTransform(scrollYProgress, [0, 0.36], [0, 0.85]);
 
-  // Album reveal transformations (starts earlier, no black gap)
+  // Album reveal transformations (smooth cross-dissolve, no dark gap)
   const albumOpacity = useTransform(
     scrollYProgress,
-    [0.22, 0.42, 0.94, 1],
+    [0.18, 0.44, 0.94, 1],
     [0, 1, 1, 0.9],
   );
-  const albumScale = useTransform(scrollYProgress, [0.22, 0.45], [0.85, 1]);
-  const albumY = useTransform(scrollYProgress, [0.22, 0.45], [70, 0]);
+  const albumScale = useTransform(scrollYProgress, [0.18, 0.48], [0.84, 1]);
+  const albumY = useTransform(scrollYProgress, [0.18, 0.48], [65, 0]);
 
-  // Vinyl disc slide-out (55% with left offset so label and disc grooves are 100% visible)
-  const vinylX = useTransform(scrollYProgress, [0.24, 0.56], ["0%", "55%"]);
-  const vinylRotate = useTransform(scrollYProgress, [0.22, 0.85], [0, 720]);
+  // Vinyl disc slide-out & continuous rotation
+  const vinylX = useTransform(scrollYProgress, [0.26, 0.66], ["0%", "55%"]);
+  const vinylRotate = useTransform(scrollYProgress, [0.20, 0.96], [0, 720]);
 
   return (
     <div
@@ -94,10 +94,11 @@ export default function AppleHeroScroller({
     >
       {/* Sticky Viewport Stage */}
       <div
+        className={hasRelease ? "sticky-dvh-full" : undefined}
         style={{
           position: hasRelease ? "sticky" : "relative",
           top: 0,
-          height: hasRelease ? "100vh" : "100%",
+          height: hasRelease ? undefined : "100%",
           width: "100%",
           overflow: "hidden",
           display: "flex",

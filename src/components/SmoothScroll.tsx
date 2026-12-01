@@ -36,6 +36,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     lenisRef.current = lenis;
     (window as any).__lenis = lenis;
+    window.dispatchEvent(new Event('lenis-ready'));
 
     function raf(time: number) {
       lenis.raf(time);
